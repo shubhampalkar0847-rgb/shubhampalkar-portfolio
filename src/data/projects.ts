@@ -329,7 +329,7 @@ export const projects: PortfolioProject[] = [
     video: {
       src: '/media/video/hrida-event-intro.mp4',
       poster: '/media/video/hrida-event-intro-poster',
-      duration: '0:15',
+      duration: '0:50',
     },
     description:
       'High-impact 15-second stage intro and highlight package for Hrida Miss & Mrs Thane 2026 produced under ADMALL INDIA, blending aerial Thane footage, golden crown motion graphics, and multi-camera finale coverage.',
