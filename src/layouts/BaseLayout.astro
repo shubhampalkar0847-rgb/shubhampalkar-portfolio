@@ -9,91 +9,79 @@ interface Props {
 }
 
 const {
-  title = `${profile.name} — ${profile.tagline}`,
-  description = 'Portfolio of Shubham Palkar — Visual Designer, Video Editor, Motion Graphics Artist & VFX Compositor specializing in Foundry Nuke, Silhouette FX, Premiere Pro, After Effects, Maya & Blender.',
+  title = `${profile.name} — Visual Designer · Video Editor · VFX Artist`,
+  description = 'Cinematic creative portfolio of Shubham Palkar — Visual Designer, Video Editor, Motion Designer, VFX & Compositing Artist, 3D & Web UI.',
 } = Astro.props;
+
+const canonicalUrl = Astro.site
+  ? new URL(withBase('/'), Astro.site).toString()
+  : 'https://shubhampalkar0847-rgb.github.io/shubhampalkar-portfolio/';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#07080d" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#08090d" id="meta-theme-color" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="icon" href={withBase('/favicon.ico')} />
+
+    <!-- Prevent theme flash: apply saved or system preference immediately before paint -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sp-theme');
+          var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = saved === 'light' || saved === 'dark' ? saved : prefersLight ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f4ef' : '#08090d');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+
+    <!-- Preload showreel poster for crisp hero LCP -->
+    <link
+      rel="preload"
+      as="image"
+      href={withBase('/media/video/showreel-2026-poster.webp')}
+      type="image/webp"
+    />
 
     <!-- Preconnect font origins -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-void text-slate-100 selection:bg-sky-400/30 selection:text-white">
+  <body class="bg-deep-token ink-primary selection:bg-sky-400/25">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <slot />
 
-    <!-- Desktop custom cursor (hidden on coarse/touch & reduced motion via CSS) -->
+    <!-- Subtle desktop fine-pointer ring -->
     <div id="cursor-ring" class="custom-cursor-ring" aria-hidden="true"></div>
     <div id="cursor-dot" class="custom-cursor-dot" aria-hidden="true"></div>
 
     <script>
-      import gsap from 'gsap';
-      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      import { initPortfolioMotion } from '../lib/motion';
 
-      gsap.registerPlugin(ScrollTrigger);
+      initPortfolioMotion();
 
-      const mm = gsap.matchMedia();
-
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Staggered hero entrance (never leaves content stuck at opacity:0 if JS fails because initial classes don't hide)
-        gsap.from('[data-hero-reveal]', {
-          y: 26,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.09,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-
-        // Subtle parallax on hero background glow
-        gsap.to('[data-parallax-hero]', {
-          yPercent: 16,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-
-        // Section reveals
-        gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-          gsap.from(el, {
-            y: 28,
-            opacity: 0,
-            duration: 0.72,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 86%',
-              once: true,
-            },
-          });
-        });
-      });
-
-      // Desktop custom cursor
       const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (isFinePointer && !reducedMotion) {
@@ -104,6 +92,18 @@ const {
           let my = -100;
           let rx = -100;
           let ry = -100;
+          let rafActive = false;
+
+          const tick = () => {
+            rx += (mx - rx) * 0.2;
+            ry += (my - ry) * 0.2;
+            ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+            if (Math.abs(mx - rx) > 0.2 || Math.abs(my - ry) > 0.2) {
+              requestAnimationFrame(tick);
+            } else {
+              rafActive = false;
+            }
+          };
 
           window.addEventListener(
             'pointermove',
@@ -111,17 +111,13 @@ const {
               mx = e.clientX;
               my = e.clientY;
               dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+              if (!rafActive) {
+                rafActive = true;
+                requestAnimationFrame(tick);
+              }
             },
-            { passive: true }
+            { passive: true },
           );
-
-          const tick = () => {
-            rx += (mx - rx) * 0.18;
-            ry += (my - ry) * 0.18;
-            ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-            requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
 
           document.addEventListener('pointerover', (e) => {
             const target = e.target as HTMLElement | null;

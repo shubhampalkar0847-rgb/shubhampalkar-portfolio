@@ -2,13 +2,12 @@ import type { PortfolioProject } from '../types/portfolio';
 
 /**
  * Structured portfolio catalog.
- * To add a new project: drop optimized assets under /public/media/<category>/
- * and append an entry below. Gallery, filter, and modal components render from
- * this single source of truth without hardcoding project items.
+ * Single source of truth for Selected Work, Graphic Design, Video & Motion,
+ * VFX & Compositing, 3D & Digital Art, and Web & UI.
  */
 export const projects: PortfolioProject[] = [
   // ==========================================================
-  // VFX & COMPOSITING
+  // VFX & COMPOSITING (4 Projects)
   // ==========================================================
   {
     id: 'nuke-warzone-composite',
@@ -45,7 +44,10 @@ export const projects: PortfolioProject[] = [
     },
     description:
       'Multi-layered Foundry Nuke shot integrating a live-action green-screen foreground plate into an atmospheric warzone street. Built with multi-node keying, edge despill, depth-matched atmospheric haze, spark/fire FX elements, directional light wrap, and Rec.709 filmic color grading.',
-    credits: ['Compositing & Keying: Shubham Palkar', 'FX Elements: Atmosphere-028, BurningBranch-008a, SparkHit'],
+    credits: [
+      'Compositing & Keying: Shubham Palkar',
+      'FX Elements: Atmosphere-028, BurningBranch-008a, SparkHit',
+    ],
     software: ['Foundry Nuke', 'Premiere Pro'],
     highlights: [
       'Clean edge extraction and spill suppression across hair, armor, and weapon silhouette',
@@ -148,9 +150,37 @@ export const projects: PortfolioProject[] = [
       'Linear ACES/sRGB workflow with motion blur transform and steam burst integration',
     ],
   },
+  {
+    id: 'nuke-greenscreen-fire',
+    title: 'Green Screen Keying & Fire Comp',
+    subtitle: 'Nuke Node Tree (`green screen_03.nk`) — Despill & Sparks',
+    category: 'vfx',
+    categoryLabel: 'VFX & Compositing',
+    year: '2026',
+    role: 'VFX Compositor',
+    client: 'Showreel Production',
+    featured: false,
+    thumbnail: {
+      base: '/media/vfx/nuke-greenscreen-comp-poster',
+      alt: 'Keyed action shot in Foundry Nuke featuring foreground fire embers and warm atmospheric lighting',
+    },
+    video: {
+      src: '/media/vfx/nuke-greenscreen-comp.mp4',
+      poster: '/media/vfx/nuke-greenscreen-comp-poster',
+      duration: '0:06',
+    },
+    description:
+      'Alternate 192-frame Nuke compositing pass (`green screen_03.nk`) combining foreground denoise, core/edge keying, CG gas-bomb fire plates, and foreground spark-hit embers for realistic combat lighting interaction.',
+    credits: ['Nuke Node Graph & Grading: Shubham Palkar'],
+    software: ['Foundry Nuke', 'Premiere Pro'],
+    highlights: [
+      'Dedicated Denoise, Main Comp, and multi-layer Fire/Sparks backdrop groups',
+      'Foreground ember depth blur matching camera focal plane',
+    ],
+  },
 
   // ==========================================================
-  // VIDEO & MOTION
+  // VIDEO & MOTION (6 Featured / Curated Projects)
   // ==========================================================
   {
     id: 'showreel-2026',
@@ -160,7 +190,7 @@ export const projects: PortfolioProject[] = [
     categoryLabel: 'Video & Motion',
     year: '2026',
     role: 'Director, Editor & Compositor',
-    client: 'Shubham Palkar',
+    client: 'Personal Showreel',
     featured: true,
     featuredSpan: 'wide',
     thumbnail: {
@@ -183,6 +213,40 @@ export const projects: PortfolioProject[] = [
     ],
   },
   {
+    id: 'admall-brand-film-motion',
+    title: 'ADMALL INDIA — Brand & Promo Films',
+    subtitle: 'Integrated Agency Capability Film & Growth Reels',
+    category: 'video',
+    categoryLabel: 'Video & Motion',
+    year: '2026',
+    role: 'Video Editor & Motion Designer',
+    client: 'ADMALL INDIA',
+    featured: true,
+    featuredSpan: 'standard',
+    thumbnail: {
+      base: '/media/admall/admall-brand-film-poster',
+      alt: 'Frame from ADMALL INDIA flagship brand capability film',
+    },
+    previewVideo: '/media/admall/admall-promo.mp4',
+    video: {
+      src: '/media/admall/admall-brand-film.mp4',
+      poster: '/media/admall/admall-brand-film-poster',
+      duration: '0:51',
+    },
+    description:
+      'Flagship 51-second corporate brand film produced for ADMALL INDIA, pairing kinetic typography, client showcase lenses, and voiceover-synced motion graphics to communicate the agency’s integrated brand-to-growth model.',
+    credits: ['Editing, Motion Graphics & Sound Sync: Shubham Palkar', 'Client: ADMALL INDIA'],
+    software: ['Premiere Pro', 'After Effects', 'Photoshop'],
+    highlights: [
+      'Part of the multi-format ADMALL INDIA video suite (51s brand film, 30s promo, 35s vertical reel)',
+      'Clean navy-and-orange brand typography integrated throughout motion transitions',
+    ],
+    links: [
+      { label: 'Explore Full Case Study', href: '#admall-india', external: false },
+      { label: 'Visit admallindia.com', href: 'https://admallindia.com/', external: true },
+    ],
+  },
+  {
     id: 'zehrila-dhuaan-film',
     title: 'Zehrila Dhuaan — Awareness Film',
     subtitle: 'Narrative Direction, Editing & Post-Production',
@@ -191,8 +255,7 @@ export const projects: PortfolioProject[] = [
     year: '2026',
     role: 'Editor, Motion & Title Designer',
     client: 'Public Awareness Short Film',
-    featured: true,
-    featuredSpan: 'standard',
+    featured: false,
     thumbnail: {
       base: '/media/graphic/zehrila-dhuaan-poster',
       alt: 'Key art poster for Zehrila Dhuaan smoking awareness short film',
@@ -219,31 +282,34 @@ export const projects: PortfolioProject[] = [
     ],
   },
   {
-    id: 'design-solutions-ganesh-ad',
-    title: 'Festive Modak Commercial Spot',
-    subtitle: '30-Second Motion Commercial & Product Visuals',
+    id: 'design-solutions-rakhi-film',
+    title: 'Design Solutions — Raksha Bandhan Film',
+    subtitle: 'Animated Pencil & Paper-Craft Brand Commercial',
     category: 'video',
     categoryLabel: 'Video & Motion',
-    year: '2026',
-    role: 'Motion Designer & Video Editor',
-    client: 'Design Solutions',
-    featured: false,
+    year: '2024',
+    role: 'Creative & Multimedia Designer',
+    client: 'Design Solution, Design and Print',
+    experiencePeriod: 'design-solution',
+    featured: true,
+    featuredSpan: 'standard',
     thumbnail: {
-      base: '/media/video/ganesh-chaturthi-ad-poster',
-      alt: 'Still from Design Solutions Ganesh Chaturthi Chocolate Modak commercial video',
+      base: '/media/graphic/design-solutions-rakhi',
+      alt: 'Closing brand card of Design Solutions Raksha Bandhan commercial featuring pencil and textured paper',
     },
+    previewVideo: '/media/video/design-solutions-rakhi.mp4',
     video: {
-      src: '/media/video/ganesh-chaturthi-ad.mp4',
-      poster: '/media/video/ganesh-chaturthi-ad-poster',
-      duration: '0:30',
+      src: '/media/video/design-solutions-rakhi.mp4',
+      poster: '/media/video/design-solutions-rakhi-poster',
+      duration: '0:24',
     },
     description:
-      'Warm festive commercial spot produced for Design Solutions showcasing artisanal chocolate modaks for Ganesh Chaturthi with golden typography, animated callouts, and synchronized festive audio.',
-    credits: ['Motion Graphics & Edit: Shubham Palkar', 'Client: Design Solutions'],
-    software: ['After Effects', 'Premiere Pro', 'Photoshop'],
+      'Warm festive commercial produced at Design Solution, Design and Print where an illustrated studio pencil sketches a sibling bond into paper-craft animation before transforming seamlessly into the official Design Solution logo reveal.',
+    credits: ['Motion Direction & Edit: Shubham Palkar', 'Studio: Design Solution, Design and Print'],
+    software: ['Adobe Premiere Pro', 'Adobe After Effects', 'Adobe Photoshop'],
     highlights: [
-      'Unified motion language matching the 6-part social carousel campaign',
-      'Dynamic title reveals and call-to-action end card',
+      'Seamless pencil-sketch to tactile paper-art transition',
+      'Cohesive brand reveal anchored on warm studio paper textures',
     ],
   },
   {
@@ -254,7 +320,7 @@ export const projects: PortfolioProject[] = [
     categoryLabel: 'Video & Motion',
     year: '2026',
     role: 'Motion Artist & Event Video Editor',
-    client: 'AdMall India / Hrida Thane',
+    client: 'ADMALL INDIA / Hrida Thane',
     featured: false,
     thumbnail: {
       base: '/media/graphic/hrida-showcase',
@@ -266,54 +332,141 @@ export const projects: PortfolioProject[] = [
       duration: '0:15',
     },
     description:
-      'High-impact 15-second stage intro and highlight package for Hrida Miss & Mrs Thane 2026, blending aerial city establishing shots, golden crown motion graphics, and multi-camera finale footage.',
-    credits: ['Motion Intro & Edit: Shubham Palkar', 'Production: AdMall India'],
+      'High-impact 15-second stage intro and highlight package for Hrida Miss & Mrs Thane 2026 produced under ADMALL INDIA, blending aerial Thane footage, golden crown motion graphics, and multi-camera finale coverage.',
+    credits: ['Motion Intro & Edit: Shubham Palkar', 'Production: ADMALL INDIA'],
     software: ['Premiere Pro', 'After Effects', 'Photoshop'],
     highlights: [
       'Gold-and-crimson pageant visual identity with kinetic stage title cards',
       'Multi-camera audition and finale highlight assembly',
     ],
   },
+  {
+    id: 'vworld-architectural-showreel',
+    title: 'V World Design — Architectural Reel',
+    subtitle: 'Interior & Architectural Studio Showreel Production',
+    category: 'video',
+    categoryLabel: 'Video & Motion',
+    year: '2026',
+    role: 'Video Editor & Motion Compositor',
+    client: 'V World Design (via ADMALL INDIA)',
+    featured: false,
+    thumbnail: {
+      base: '/media/video/vworld-showreel-poster',
+      alt: 'Dark stone architectural wall with engraved V World Design logo animation',
+    },
+    video: {
+      src: '/media/video/vworld-showreel.mp4',
+      poster: '/media/video/vworld-showreel-poster',
+      duration: '0:45',
+    },
+    description:
+      'Architectural interior portfolio reel cut for V World Design under ADMALL INDIA, opening with an engraved stone-wall logo reveal and pacing across residential and commercial interior walkthroughs.',
+    credits: ['Editing & Logo Reveal: Shubham Palkar', 'Agency: ADMALL INDIA'],
+    software: ['Premiere Pro', 'After Effects'],
+    highlights: [
+      'Architectural stone-relief logo reveal paired with smooth spatial transitions',
+      'Paced rhythm tailored for studio and client pitch presentations',
+    ],
+  },
 
   // ==========================================================
-  // GRAPHIC DESIGN
+  // GRAPHIC DESIGN (6 Curated Multi-Asset Projects)
   // ==========================================================
   {
-    id: 'chocolate-modaks-campaign',
-    title: 'Chocolate Modaks Festive Campaign',
-    subtitle: '6-Part Editorial Carousel & Social Key Art Series',
+    id: 'admall-brand-brochure-system',
+    title: 'ADMALL INDIA — Brand Brochure & Print',
+    subtitle: 'Corporate Brochure, S.B.O. Framework & Capability Spreads',
     category: 'graphic',
     categoryLabel: 'Graphic Design',
     year: '2026',
-    role: 'Visual & Graphic Designer',
-    client: 'Design Solutions',
+    role: 'Lead Brand & Print Designer',
+    client: 'ADMALL INDIA',
     featured: true,
-    featuredSpan: 'standard',
+    featuredSpan: 'wide',
     thumbnail: {
-      base: '/media/graphic/modak-dark',
-      alt: 'Dark Chocolate Modak festive promotional poster with gold serif typography and brass diya bokeh',
+      base: '/media/admall/brochure-cover',
+      alt: 'ADMALL INDIA brochure cover with lion reflection visual and Visibility is Everything headline',
     },
     gallery: [
-      { base: '/media/graphic/modak-dark', alt: '1/6 Dark Chocolate Modak poster', caption: 'Slide 1/6 — Dark Chocolate' },
-      { base: '/media/graphic/modak-milk', alt: '2/6 Milk Chocolate Modak poster', caption: 'Slide 2/6 — Milk Chocolate' },
-      { base: '/media/graphic/modak-white', alt: '3/6 White Chocolate Modak poster', caption: 'Slide 3/6 — White Chocolate' },
-      { base: '/media/graphic/modak-oreo', alt: '4/6 Oreo Chocolate Modak poster', caption: 'Slide 4/6 — Oreo Crunch' },
-      { base: '/media/graphic/modak-dryfruits', alt: '5/6 Dry Fruits Chocolate Modak poster', caption: 'Slide 5/6 — Dry Fruits' },
-      { base: '/media/graphic/modak-collection', alt: '6/6 All Flavours Festive Box poster', caption: 'Slide 6/6 — Full Collection' },
+      { base: '/media/admall/brochure-cover', alt: 'Visibility is Everything brochure cover', caption: 'Brochure Cover — Visibility is Everything' },
+      { base: '/media/admall/brands-into-businesses', alt: 'We Build Brands Into Businesses corporate spread', caption: 'Agency Overview — Brands Into Businesses' },
+      { base: '/media/admall/brochure-experience', alt: '20+ Years Experience double-exposure spread', caption: 'Experience & Strategy Spread' },
+      { base: '/media/admall/brochure-impact', alt: 'From Ideas to Impact media collage spread', caption: 'From Ideas to Impact Spread' },
+      { base: '/media/admall/brochure-partner', alt: 'One Partner Infinite Possibilities spread', caption: 'Connected Capability Pillars' },
+      { base: '/media/admall/brochure-services', alt: 'Solutions That Make an Impact 6-service grid', caption: 'Six-Service Agency Matrix' },
+      { base: '/media/admall/sbo-programme', alt: 'S.B.O. 90-Day Growth Programme poster', caption: 'S.B.O. 90-Day Growth Programme' },
     ],
     description:
-      'Cohesive 6-slide Ganesh Chaturthi product campaign crafted at Design Solutions. Pairs rich studio macro photography lighting with foil-gold display typography, custom vector benefit badges, and conversion-focused pre-book pills.',
-    credits: ['Graphic Design & Art Direction: Shubham Palkar'],
+      'Comprehensive corporate brochure and print identity suite for ADMALL INDIA built in solid navy and orange. Covers agency positioning, double-exposure capability spreads, outdoor media mockups, and the Systematic Brand Optimisation (S.B.O.) framework.',
+    credits: ['Art Direction & Print Layout: Shubham Palkar', 'Client: ADMALL INDIA'],
+    software: ['Photoshop', 'Illustrator', 'CorelDRAW'],
+    highlights: [
+      'Consistent solid navy & orange identity across 7+ brochure pages and infographics',
+      'Print-ready vector iconography and high-contrast editorial typography',
+    ],
+    links: [
+      { label: 'View ADMALL Case Study', href: '#admall-india', external: false },
+    ],
+  },
+  {
+    id: 'admall-strategic-campaigns',
+    title: 'ADMALL INDIA — Campaign Key Art',
+    subtitle: 'Advertising Posters, F4 Motorsports & Growth Creatives',
+    category: 'graphic',
+    categoryLabel: 'Graphic Design',
+    year: '2026',
+    role: 'Visual & Campaign Designer',
+    client: 'ADMALL INDIA',
+    featured: false,
+    thumbnail: {
+      base: '/media/admall/strategic-marketing-poster',
+      alt: 'ADMALL INDIA poster showing pixel dinosaur evolving into 3D T-Rex bursting from tablet',
+    },
+    gallery: [
+      { base: '/media/admall/strategic-marketing-poster', alt: 'Traditional vs Strategic Marketing Dino poster', caption: 'Traditional vs Strategic Marketing' },
+      { base: '/media/admall/f4-navi-mumbai', alt: 'F4 Indian Championship Navi Mumbai campaign poster', caption: 'F4 Indian Championship — Navi Mumbai' },
+      { base: '/media/admall/growth-system-cta', alt: 'Your Brand Needs a Growth System poster', caption: 'Growth System Conversion Poster' },
+      { base: '/media/admall/vision-to-growth', alt: 'From Ingenious Brand Vision to Rapid Business Growth poster', caption: 'Brand Vision to Growth' },
+      { base: '/media/admall/anant-chaturthi-poster', alt: 'Anant Chaturthi festive agency poster', caption: 'Anant Chaturthi Brand Greeting' },
+    ],
+    description:
+      'High-impact social and advertising poster series for ADMALL INDIA spanning metaphorical AI-assisted campaign visuals, city-level F4 motorsport tributes, conversion posters, and festive social greetings.',
+    credits: ['Visual Design & AI Compositing: Shubham Palkar', 'Client: ADMALL INDIA'],
     software: ['Photoshop', 'Illustrator'],
     highlights: [
-      'Consistent modular grid across 6 flavour variants and master lineup poster',
-      'Custom iconography and warm brass-diya tonal grading',
+      'Blending AI-assisted base generation with precision Photoshop compositing and typography',
+      'Every poster anchored to official ADMALL INDIA logo and contact bars',
+    ],
+  },
+  {
+    id: 'satellite-city-awards-brochure',
+    title: 'Satellite City Awards 2026',
+    subtitle: 'Event Identity & Two-Page Sponsorship Brochure',
+    category: 'graphic',
+    categoryLabel: 'Graphic Design',
+    year: '2026',
+    role: 'Event Graphic & Print Designer',
+    client: 'ADMALL INDIA & Violet Studio',
+    featured: false,
+    thumbnail: {
+      base: '/media/admall/satellite-city-awards',
+      alt: 'Two-page horizontal gold and midnight navy brochure for Satellite City Awards 2026',
+    },
+    gallery: [
+      { base: '/media/admall/satellite-city-awards', alt: 'Satellite City Awards 2026 full brochure spread', caption: 'Awards Sponsorship & Event Flow Spread' },
+    ],
+    description:
+      'Two-page editorial awards brochure created for Satellite City Awards 2026 (presented by ADMALL INDIA and Violet Studio), organizing 18 honours, sponsor benefits, and event schedule into a gold-and-navy layout.',
+    credits: ['Brochure Design & Typography: Shubham Palkar'],
+    software: ['Illustrator', 'Photoshop', 'CorelDRAW'],
+    highlights: [
+      'Structured multi-column table and timeline flow for high-readability print distribution',
     ],
   },
   {
     id: 'equitybiz-brand-system',
-    title: 'EquityBiz Brand & Print Creatives',
-    subtitle: 'Corporate Advisory Visual Identity & Collateral',
+    title: 'EquityBiz Solutions — Brand & Print',
+    subtitle: 'Corporate Advisory Visual Identity & Social System',
     category: 'graphic',
     categoryLabel: 'Graphic Design',
     year: '2026',
@@ -327,6 +480,8 @@ export const projects: PortfolioProject[] = [
     gallery: [
       { base: '/media/graphic/equitybiz-welcome', alt: 'EquityBiz Welcome social launch post', caption: 'Launch Carousel Cover' },
       { base: '/media/graphic/equitybiz-promise', alt: 'EquityBiz Our Promise pillar graphic', caption: 'Brand Pillar Poster' },
+      { base: '/media/graphic/equitybiz-approach', alt: 'EquityBiz Our Process is Simple 4-step infographic', caption: '4-Step Advisory Process' },
+      { base: '/media/graphic/equitybiz-connect', alt: 'EquityBiz Your Wealth Your Future CTA slide', caption: 'Conversion & Trust Slide' },
       { base: '/media/graphic/equitybiz-brochure', alt: 'EquityBiz corporate brochure cover', caption: 'Corporate Brochure Page' },
     ],
     description:
@@ -339,31 +494,137 @@ export const projects: PortfolioProject[] = [
     ],
   },
   {
-    id: 'design-solutions-identity',
-    title: 'Design Solutions Studio Emblem',
-    subtitle: '3D Glossy Pencil-V Brand Mark',
+    id: 'zehrila-hrida-key-art',
+    title: 'Zehrila Dhuaan & Hrida Key Art',
+    subtitle: 'Film Poster Key Art & Pageant Event Storyboard',
     category: 'graphic',
     categoryLabel: 'Graphic Design',
-    year: '2025',
-    role: 'Brand Designer',
-    client: 'Design Solution, Design and Print',
+    year: '2026',
+    role: 'Key Art & Poster Designer',
+    client: 'Film & Event Productions',
     featured: false,
     thumbnail: {
-      base: '/media/graphic/design-solutions-mark',
-      alt: 'Glossy 3D yellow pencil brand mark curved into a V shape with metallic ferrule',
+      base: '/media/graphic/zehrila-dhuaan-poster',
+      alt: 'Zehrila Dhuaan smoking awareness film poster',
     },
+    gallery: [
+      { base: '/media/graphic/zehrila-dhuaan-poster', alt: 'Zehrila Dhuaan official theatrical poster', caption: 'Zehrila Dhuaan — Awareness Film Key Art' },
+      { base: '/media/graphic/hrida-showcase', alt: 'Hrida Miss and Mrs Thane 2026 9-panel showcase', caption: 'Hrida Miss & Mrs Thane 2026 — Event Showcase' },
+    ],
     description:
-      'Playful yet sharp 3D brand emblem created for Design Solution, illustrating a curved studio pencil with realistic wood grain, brushed aluminum ferrule, and high-gloss specular bevels.',
-    credits: ['Illustration & Rendering: Shubham Palkar'],
-    software: ['Illustrator', 'Photoshop'],
+      'Composite poster key art for the Zehrila Dhuaan anti-smoking short film alongside the nine-panel visual storyboard for Hrida Miss & Mrs Thane 2026.',
+    credits: ['Key Art & Photo Compositing: Shubham Palkar'],
+    software: ['Photoshop', 'Illustrator'],
     highlights: [
-      'High-resolution studio mark used across print collateral and motion bumpers',
+      'Multi-plate photographic smoke and anatomical compositing for theatrical key art',
+    ],
+  },
+  {
+    id: 'design-solutions-identity',
+    title: 'Design Solutions — Brand Identity & Print',
+    subtitle: 'Official Brand Wordmark, Pencil-V Emblem & Festive Card System',
+    category: 'graphic',
+    categoryLabel: 'Graphic Design',
+    year: '2023–2025',
+    role: 'Creative Designer / Multimedia Designer',
+    client: 'Design Solution, Design and Print',
+    experiencePeriod: 'design-solution',
+    featured: true,
+    featuredSpan: 'standard',
+    thumbnail: {
+      base: '/media/graphic/design-solutions-logo',
+      alt: 'Official Design Solution Design & Print brand logo featuring the curved yellow studio pencil V-emblem',
+    },
+    gallery: [
+      { base: '/media/graphic/design-solutions-logo', alt: 'Design Solution official horizontal wordmark logo', caption: 'Official Wordmark — Design Solution Design & Print' },
+      { base: '/media/graphic/design-solutions-mark', alt: 'Design Solutions 3D glossy yellow pencil-V emblem', caption: '3D Pencil-V Studio Emblem' },
+      { base: '/media/graphic/design-solutions-card', alt: 'Design Solution textured craft paper Raksha Bandhan title card', caption: 'Paper-Craft Brand Card' },
+      { base: '/media/graphic/design-solutions-rakhi', alt: 'Design Solutions Happy Raksha Bandhan closing artwork', caption: 'Raksha Bandhan Campaign End Frame' },
+    ],
+    brief:
+      'Build cohesive studio brand visuals and print/festive communication assets reflecting Design Solution’s hands-on design and print heritage.',
+    description:
+      'Selected identity and promotional artwork created during 2023–2025 at Design Solution, Design and Print—combining the signature pencil-V emblem, textured print-paper aesthetics, and festive social/video identity frames.',
+    credits: ['Creative & Graphic Production: Shubham Palkar', 'Company: Design Solution, Design and Print'],
+    software: ['Adobe Photoshop', 'Adobe Illustrator'],
+    highlights: [
+      'Preserved authentic studio pencil-V mark and burgundy-amber palette across digital and print surfaces',
+      'Integrated seamlessly into festive campaign motion reels and client greetings',
     ],
   },
 
   // ==========================================================
-  // 3D & DIGITAL ART
+  // 3D & DIGITAL ART (5 Projects — Featuring Mayhcoo Bottle Turntable)
   // ==========================================================
+  {
+    id: 'mayhcoo-bottle-turntable',
+    title: 'MAYHCOO — PRODUCT TURNTABLE',
+    subtitle: 'Product Visualisation / 3D Product Presentation & Packaging Lookdev',
+    category: '3d',
+    categoryLabel: 'Product Visualisation / 3D Product Presentation',
+    year: '2025',
+    role: '3D Modeling, Packaging Wrap & Turntable Visualisation',
+    client: 'Mahyco Private Limited (MHOK 6052 / Reeta)',
+    experiencePeriod: 'design-solution',
+    featured: true,
+    featuredSpan: 'wide',
+    threePreset: 'automotive',
+    thumbnail: {
+      base: '/media/3d/mayhcoo-turntable-poster',
+      alt: '3D studio turntable product render of dual Mahyco Reeta 100gm seed bottles with detached cap on turntable disc',
+    },
+    previewVideo: '/media/3d/mayhcoo-turntable.mp4',
+    video: {
+      src: '/media/3d/mayhcoo-turntable.mp4',
+      poster: '/media/3d/mayhcoo-turntable-poster',
+      duration: '0:11',
+    },
+    additionalVideos: [
+      {
+        src: '/media/3d/mayhcoo-mhok-turntable.mp4',
+        poster: '/media/3d/mayhcoo-mhok-poster',
+        label: 'MHOK 6052 Green/Gold Bottle Variant Turntable (0:15)',
+      },
+    ],
+    gallery: [
+      {
+        base: '/media/3d/mayhcoo-turntable-poster',
+        alt: 'Mahyco Reeta Hybrid Bhindi Seeds 100gm 3D studio bottle turntable front view',
+        caption: 'Studio Cyclorama Turntable Render — Reeta 100gm Twin Bottles',
+      },
+      {
+        base: '/media/3d/mayhcoo-mhok-poster',
+        alt: 'Mahyco MHOK 6052 bottle turntable render preserving back truthfulness label and front packaging',
+        caption: 'MHOK 6052 360° Label Wrap & Cap Presentation',
+      },
+      {
+        base: '/media/3d/mayhcoo-label-v1',
+        alt: 'Original Mahyco MHOK 6052 Olive-Gold Hybrid Bhindi Seeds 100gm label die-line layout',
+        caption: 'Original Packaging Label Variant 01 (23 × 7.5 cm)',
+      },
+      {
+        base: '/media/3d/mayhcoo-label-v2',
+        alt: 'Original Mahyco MHOK 6052 Crimson-Gold Hybrid Bhindi Seeds 100gm label die-line layout',
+        caption: 'Original Packaging Label Variant 02 (23 × 7.5 cm)',
+      },
+      {
+        base: '/media/3d/mayhcoo-label-v3',
+        alt: 'Original Mahyco MHOK 6052 Dark Emerald Hybrid Bhindi Seeds 100gm label die-line layout',
+        caption: 'Original Packaging Label Variant 03 (Window & Truthful Label)',
+      },
+    ],
+    brief:
+      'Present physical 100gm seed packaging labels accurately in 3D space so all sides—front product lockup, germination window, and truthful label specifications—remain readable during rotation.',
+    description:
+      '3D product visualisation and 360-degree studio turntable presentation translating genuine Mahyco Hybrid Bhindi Seeds (MHOK 6052 / Reeta 100gm) print packaging artwork onto translucent polymer bottle geometry with detached lid composition and studio rim lighting.',
+    credits: ['3D Bottle Modeling, Label Mapping & Turntable Render: Shubham Palkar'],
+    software: ['Autodesk Maya', 'Adobe Photoshop', 'Adobe Premiere Pro', 'Adobe Media Encoder'],
+    highlights: [
+      'Preserved authentic product label proportions, brand mark, and statutory packaging print specs verbatim across UVs',
+      'Dual-bottle staging with resting lid on turntable disc showing front artwork and reverse Truthful Label simultaneously',
+      'Multi-variant lighting passes paired with three original packaging print concepts',
+    ],
+  },
   {
     id: 'isometric-house-3d',
     title: 'Isometric Cozy House',
@@ -477,8 +738,41 @@ export const projects: PortfolioProject[] = [
   },
 
   // ==========================================================
-  // WEB & UI
+  // WEB & UI (3 Verified Projects)
   // ==========================================================
+  {
+    id: 'admall-web-platform',
+    title: 'ADMALL INDIA — Agency Website',
+    subtitle: 'Live Astro Website, Brand Systems & Client Showcases',
+    category: 'web',
+    categoryLabel: 'Web & UI',
+    year: '2026',
+    role: 'Web UI & Brand Systems Designer',
+    client: 'ADMALL INDIA',
+    featured: true,
+    featuredSpan: 'standard',
+    thumbnail: {
+      base: '/media/website-captures/admall/desktop/admall-home-desktop',
+      alt: 'Genuine browser capture of ADMALL INDIA live website homepage',
+    },
+    gallery: [
+      { base: '/media/website-captures/admall/desktop/admall-home-desktop', alt: 'ADMALL INDIA live homepage and hero positioning', caption: 'Live Homepage Hero' },
+      { base: '/media/website-captures/admall/sections/admall-services-section', alt: 'ADMALL INDIA 5-pillar agency services section', caption: '5 Service Pillars' },
+      { base: '/media/website-captures/admall/sections/admall-work-section', alt: 'ADMALL INDIA portfolio and client case studies', caption: 'Work & Case Studies' },
+    ],
+    description:
+      'Live digital storefront for ADMALL INDIA (admallindia.com), structuring Paresh Trivedi’s 360-degree brand engineering thesis across 5 service pillars, client case studies (Ghungroo & COMBO JUMBO), and responsive mobile consultation triggers.',
+    credits: ['UI Prototype, Brand Systems & Web Assets: Shubham Palkar', 'Client: ADMALL INDIA'],
+    software: ['Photoshop', 'Illustrator', 'Astro / Web UI'],
+    highlights: [
+      'Strict solid navy (#0B1F4D), orange (#F97316), and clean light surface discipline',
+      'Genuine desktop and mobile browser captures verified on admallindia.com',
+    ],
+    links: [
+      { label: 'Visit admallindia.com', href: 'https://admallindia.com/', external: true },
+      { label: 'Full ADMALL Case Study', href: '#admall-india', external: false },
+    ],
+  },
   {
     id: 'equitybiz-web-platform',
     title: 'EquityBiz Web & Agency CRM',
@@ -491,13 +785,13 @@ export const projects: PortfolioProject[] = [
     featured: true,
     featuredSpan: 'wide',
     thumbnail: {
-      base: '/media/web/equitybiz-hero',
+      base: '/media/website-captures/equitybiz/desktop/equitybiz-hero-desktop',
       alt: 'EquityBiz website hero section featuring dark navy gradient, gold growth chart, and consultation CTA',
     },
     gallery: [
-      { base: '/media/web/equitybiz-hero', alt: 'EquityBiz advisory hero banner UI', caption: 'Public Advisory Landing Hero' },
-      { base: '/media/web/equitybiz-landing', alt: 'EquityBiz trust strip and client segments UI', caption: 'Conversion Metrics & Segments' },
-      { base: '/media/web/equitybiz-dashboard', alt: 'EquityBiz Agency CRM overview dashboard with leads chart', caption: 'Agency Admin CRM Dashboard' },
+      { base: '/media/website-captures/equitybiz/desktop/equitybiz-hero-desktop', alt: 'EquityBiz advisory hero banner UI', caption: 'Public Advisory Landing Hero' },
+      { base: '/media/website-captures/equitybiz/sections/equitybiz-landing-section', alt: 'EquityBiz trust strip and client segments UI', caption: 'Conversion Metrics & Segments' },
+      { base: '/media/website-captures/equitybiz/sections/equitybiz-dashboard-section', alt: 'EquityBiz Agency CRM overview dashboard with leads chart', caption: 'Agency Admin CRM Dashboard' },
     ],
     description:
       'End-to-end digital experience designed for EquityBiz Solutions LLP—combining a trust-driven dark-navy and gold client-facing advisory portal with an operational Agency CRM dashboard tracking leads, conversion rates, and WhatsApp CTA analytics.',
@@ -508,12 +802,43 @@ export const projects: PortfolioProject[] = [
       'Clean SaaS-style CRM dashboard with real-time KPI cards and lead status pipeline',
     ],
     links: [
-      { label: 'View Live Screens', href: '#web-ui', external: false },
+      { label: 'Inspect Web Mockups', href: '#web-ui', external: false },
+    ],
+  },
+  {
+    id: 'nivara-portal-ui',
+    title: 'Nivara Properties — WordPress UI',
+    subtitle: 'Local WordPress Development Project · Navi Mumbai Real Estate',
+    category: 'web',
+    categoryLabel: 'Web & UI',
+    year: '2026',
+    role: 'Web Designer & WordPress UI Architect',
+    client: 'Nivara Properties (LocalWP Dev)',
+    featured: true,
+    featuredSpan: 'standard',
+    thumbnail: {
+      base: '/media/website-captures/nivara/desktop/nivara-home-desktop',
+      alt: 'Genuine LocalWP WordPress capture of Nivara Properties Navi Mumbai real estate homepage',
+    },
+    gallery: [
+      { base: '/media/website-captures/nivara/desktop/nivara-home-desktop', alt: 'Nivara Properties WordPress search hero and navigation', caption: 'Search Hero & Nav' },
+      { base: '/media/website-captures/nivara/sections/nivara-locality-hub-section', alt: 'Nivara Locality Discovery Hub for Kharghar, Ulwe, Panvel, and Pushpak Nagar', caption: 'Locality Discovery Hub' },
+      { base: '/media/website-captures/nivara/sections/nivara-project-grid-section', alt: 'Nivara 4-card residential project grid with DEV TEST DATA markers', caption: 'Project Grid & [DEV TEST DATA]' },
+    ],
+    description:
+      'Local WordPress development build (http://nivara-properties.local/) structured for Navi Mumbai & Panvel homebuyers—featuring RERA-backed trust metrics, multi-criteria property search, 4 corridor hubs, side-by-side comparison tables, and single property templates populated with explicit [DEV TEST DATA] sandbox cards.',
+    credits: ['WordPress Layout Architecture & UI Design: Shubham Palkar'],
+    software: ['WordPress', 'LocalWP', 'Web UI Systems'],
+    highlights: [
+      'Completed UI architecture for buyer search, track record, locality hubs, and property comparison',
+      'Clearly separated local development build with verified desktop & mobile browser captures',
+    ],
+    links: [
+      { label: 'Full Nivara Case Study', href: '#nivara-properties', external: false },
     ],
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured);
 export const graphicProjects = projects.filter((p) => p.category === 'graphic');
 export const videoProjects = projects.filter((p) => p.category === 'video');
 export const vfxProjects = projects.filter((p) => p.category === 'vfx');

@@ -21,6 +21,7 @@ export interface PortfolioProject {
   year: string;
   role: string;
   client: string;
+  experiencePeriod?: 'design-solution' | 'admall' | 'independent';
   featured?: boolean;
   featuredSpan?: 'wide' | 'tall' | 'standard';
   thumbnail: MediaImage;
@@ -30,6 +31,11 @@ export interface PortfolioProject {
     poster: string;
     duration: string;
   };
+  additionalVideos?: {
+    src: string;
+    poster: string;
+    label: string;
+  }[];
   gallery?: MediaImage[];
   beforeAfter?: {
     before: MediaImage;
@@ -37,7 +43,9 @@ export interface PortfolioProject {
     beforeLabel: string;
     afterLabel: string;
   };
+  brief?: string;
   description: string;
+  outcome?: string;
   credits?: string[];
   software: string[];
   highlights: string[];
@@ -54,6 +62,9 @@ export interface ProfileData {
   name: string;
   fullName: string;
   tagline: string;
+  shortPositioning: string;
+  supportingText: string;
+  introTransitionLine: string;
   heroHeadline: string;
   roles: string[];
   location: string;
@@ -61,33 +72,29 @@ export interface ProfileData {
   phone: string;
   resumePath: string;
   portrait: MediaImage;
+  heroCameraPortrait: MediaImage;
   bio: string[];
   experience: {
+    id: string;
     role: string;
     company: string;
     period: string;
-    duration: string;
-    highlights: string[];
+    editableNote?: string;
+    summary: string;
+    contributions: string[];
+    linkedProjectIds: string[];
   }[];
   education: {
     title: string;
-    institution: string;
     score?: string;
   }[];
-  softwareGroups: {
-    group: string;
-    items: { name: string; focus: string }[];
-  }[];
-  capabilities: {
-    title: string;
-    description: string;
-    icon: string;
-  }[];
+  creativeSoftware: string[];
+  creativeDisciplines: string[];
   socials: {
     label: string;
     href: string;
     handle: string;
-    platform: 'email' | 'linkedin' | 'instagram' | 'phone';
+    platform: 'email' | 'instagram' | 'phone';
     configured: boolean;
   }[];
 }

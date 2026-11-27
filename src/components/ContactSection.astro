@@ -3,38 +3,28 @@ import { Mail, Phone, Download, Copy, ArrowUpRight, MapPin } from 'lucide-react'
 import { profile } from '../data/profile';
 import { withBase } from '../lib/paths';
 
-const linkedIn = profile.socials.find((s) => s.platform === 'linkedin');
 const instagram = profile.socials.find((s) => s.platform === 'instagram');
 ---
 
-<div data-reveal class="relative overflow-hidden rounded-3xl glass-panel p-6 sm:p-10 lg:p-12">
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-violet-500/20 blur-[110px]"
-  ></div>
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-sky-500/20 blur-[110px]"
-  ></div>
-
-  <div class="relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+<div data-reveal class="overflow-hidden rounded-3xl titanium-panel p-6 sm:p-10 lg:p-12">
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
     <div class="lg:col-span-7">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">
-        Open for Studio Roles & Commissions
+      <p class="font-mono text-xs uppercase tracking-[0.2em] ink-accent">
+        Contact &amp; Creative Enquiries
       </p>
-      <h3 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-        Let’s craft your next <span class="text-gradient-electric">visual frame.</span>
+      <h3 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-titanium sm:text-5xl">
+        Let’s craft your next <span class="text-titanium-accent">visual experience.</span>
       </h3>
-      <p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-        Looking for a VFX Compositor, Video Editor, Motion Graphics Artist, or Visual
-        Designer? Reach out directly for studio interviews, production house reels, or
-        freelance commissions.
+      <p class="mt-4 max-w-xl text-sm leading-relaxed ink-secondary sm:text-base">
+        {profile.shortPositioning} Reach out directly via email, phone, or Instagram
+        for studio collaborations, creative roles, and multimedia production work.
       </p>
 
       <div class="mt-7 flex flex-wrap items-center gap-3.5">
         <a
           href={`mailto:${profile.email}`}
-          class="inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-r from-sky-400 to-violet-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:brightness-110"
+          data-magnetic
+          class="btn-titanium-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-sm"
         >
           <Mail className="h-4 w-4" aria-hidden="true" />
           <span>Email Shubham</span>
@@ -44,18 +34,18 @@ const instagram = profile.socials.find((s) => s.platform === 'instagram');
           id="copy-email-btn"
           type="button"
           data-email={profile.email}
-          class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-sky-400/50 hover:bg-white/10"
+          class="btn-titanium-secondary inline-flex min-h-12 items-center gap-2 rounded-full px-5 py-3 text-sm cursor-pointer"
         >
-          <Copy className="h-4 w-4 text-sky-400" aria-hidden="true" />
+          <Copy className="h-4 w-4 ink-accent" aria-hidden="true" />
           <span>Copy Email</span>
         </button>
 
         <a
           href={withBase(profile.resumePath)}
           download="Shubham-Palkar-Resume.pdf"
-          class="inline-flex min-h-12 items-center gap-2 rounded-full border border-violet-400/35 bg-violet-500/10 px-5 py-3 text-sm font-semibold text-violet-200 transition hover:border-violet-400/60 hover:bg-violet-500/20"
+          class="btn-titanium-secondary inline-flex min-h-12 items-center gap-2 rounded-full px-5 py-3 text-sm"
         >
-          <Download className="h-4 w-4" aria-hidden="true" />
+          <Download className="h-4 w-4 ink-accent" aria-hidden="true" />
           <span>Resume PDF</span>
         </a>
       </div>
@@ -64,66 +54,35 @@ const instagram = profile.socials.find((s) => s.platform === 'instagram');
         id="copy-email-status"
         role="status"
         aria-live="polite"
-        class="mt-3 min-h-5 font-mono text-xs text-sky-300"
+        class="mt-3 min-h-5 font-mono text-xs ink-accent"
       ></p>
     </div>
 
-    <!-- Direct Channels Grid -->
-    <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-5">
+    <!-- Verified Direct Contact Channels -->
+    <div class="grid grid-cols-1 gap-3.5 lg:col-span-5">
       <a
         href={`mailto:${profile.email}`}
-        class="group rounded-2xl border border-white/10 bg-white/4 p-4 transition hover:border-sky-400/40 hover:bg-white/8"
+        class="group rounded-2xl border border-token bg-surface-token p-4 transition-[border-color] duration-200 hover:border-sky-400/60"
       >
         <div class="flex items-center justify-between">
-          <Mail className="h-5 w-5 text-sky-400" aria-hidden="true" />
-          <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:text-white" aria-hidden="true" />
+          <Mail className="h-5 w-5 ink-accent" aria-hidden="true" />
+          <ArrowUpRight className="h-4 w-4 ink-muted transition-colors group-hover:ink-primary" aria-hidden="true" />
         </div>
-        <p class="mt-3 font-mono text-[11px] uppercase tracking-wider text-slate-400">Email</p>
-        <p class="mt-0.5 truncate text-sm font-semibold text-white">{profile.email}</p>
+        <p class="mt-2.5 font-mono text-[11px] uppercase tracking-wider ink-muted">Email</p>
+        <p class="mt-0.5 truncate text-sm font-semibold ink-primary">{profile.email}</p>
       </a>
 
       <a
         href={`tel:${profile.phone.replace(/\s+/g, '')}`}
-        class="group rounded-2xl border border-white/10 bg-white/4 p-4 transition hover:border-sky-400/40 hover:bg-white/8"
+        class="group rounded-2xl border border-token bg-surface-token p-4 transition-[border-color] duration-200 hover:border-sky-400/60"
       >
         <div class="flex items-center justify-between">
-          <Phone className="h-5 w-5 text-sky-400" aria-hidden="true" />
-          <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:text-white" aria-hidden="true" />
+          <Phone className="h-5 w-5 ink-accent" aria-hidden="true" />
+          <ArrowUpRight className="h-4 w-4 ink-muted transition-colors group-hover:ink-primary" aria-hidden="true" />
         </div>
-        <p class="mt-3 font-mono text-[11px] uppercase tracking-wider text-slate-400">Phone</p>
-        <p class="mt-0.5 text-sm font-semibold text-white">{profile.phone}</p>
+        <p class="mt-2.5 font-mono text-[11px] uppercase tracking-wider ink-muted">Phone</p>
+        <p class="mt-0.5 text-sm font-semibold ink-primary">{profile.phone}</p>
       </a>
-
-      {
-        linkedIn && (
-          <a
-            href={linkedIn.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group rounded-2xl border border-white/10 bg-white/4 p-4 transition hover:border-violet-400/40 hover:bg-white/8"
-          >
-            <div class="flex items-center justify-between">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="h-5 w-5 text-violet-400"
-              >
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-              <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:text-white" aria-hidden="true" />
-            </div>
-            <p class="mt-3 font-mono text-[11px] uppercase tracking-wider text-slate-400">LinkedIn</p>
-            <p class="mt-0.5 text-sm font-semibold text-white">{linkedIn.handle}</p>
-          </a>
-        )
-      }
 
       {
         instagram && (
@@ -131,7 +90,7 @@ const instagram = profile.socials.find((s) => s.platform === 'instagram');
             href={instagram.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="group rounded-2xl border border-white/10 bg-white/4 p-4 transition hover:border-violet-400/40 hover:bg-white/8"
+            class="group rounded-2xl border border-token bg-surface-token p-4 transition-[border-color] duration-200 hover:border-sky-400/60"
           >
             <div class="flex items-center justify-between">
               <svg
@@ -142,16 +101,16 @@ const instagram = profile.socials.find((s) => s.platform === 'instagram');
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="h-5 w-5 text-violet-400"
+                class="h-5 w-5 ink-accent"
               >
                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
               </svg>
-              <ArrowUpRight className="h-4 w-4 text-slate-400 transition group-hover:text-white" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 ink-muted transition-colors group-hover:ink-primary" aria-hidden="true" />
             </div>
-            <p class="mt-3 font-mono text-[11px] uppercase tracking-wider text-slate-400">Instagram</p>
-            <p class="mt-0.5 text-sm font-semibold text-white">{instagram.handle}</p>
+            <p class="mt-2.5 font-mono text-[11px] uppercase tracking-wider ink-muted">Instagram</p>
+            <p class="mt-0.5 text-sm font-semibold ink-primary">{instagram.handle}</p>
           </a>
         )
       }
@@ -159,12 +118,12 @@ const instagram = profile.socials.find((s) => s.platform === 'instagram');
   </div>
 </div>
 
-<footer class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row">
+<footer class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-token pt-8 text-xs ink-muted sm:flex-row">
   <p>
-    © {new Date().getFullYear()} <strong class="text-slate-200">{profile.fullName}</strong>. All rights reserved.
+    © {new Date().getFullYear()} <strong class="ink-primary">{profile.fullName}</strong>. Visual Designer · Video Editor · VFX Artist.
   </p>
   <p class="flex items-center gap-1.5 font-mono">
-    <MapPin className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+    <MapPin className="h-3.5 w-3.5 ink-accent" aria-hidden="true" />
     <span>{profile.location}</span>
   </p>
 </footer>

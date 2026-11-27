@@ -3,30 +3,6 @@
     "width": 615,
     "height": 736
   },
-  "/media/graphic/modak-dark": {
-    "width": 1080,
-    "height": 1080
-  },
-  "/media/graphic/modak-milk": {
-    "width": 1080,
-    "height": 1080
-  },
-  "/media/graphic/modak-white": {
-    "width": 1080,
-    "height": 1080
-  },
-  "/media/graphic/modak-oreo": {
-    "width": 1080,
-    "height": 1080
-  },
-  "/media/graphic/modak-dryfruits": {
-    "width": 1080,
-    "height": 1080
-  },
-  "/media/graphic/modak-collection": {
-    "width": 1080,
-    "height": 1080
-  },
   "/media/graphic/design-solutions-mark": {
     "width": 960,
     "height": 998
@@ -115,14 +91,6 @@
     "width": 1280,
     "height": 720
   },
-  "/media/video/ganesh-chaturthi-ad.mp4": {
-    "width": 1280,
-    "height": 720
-  },
-  "/media/video/ganesh-chaturthi-ad-poster": {
-    "width": 1280,
-    "height": 720
-  },
   "/media/video/hrida-event-intro.mp4": {
     "width": 1280,
     "height": 720
@@ -155,16 +123,256 @@
     "width": 1280,
     "height": 720
   },
-  "/media/web/equitybiz-hero": {
-    "width": 1280,
-    "height": 800
+  "/media/admall/admall-logo": {
+    "width": 320,
+    "height": 238
   },
-  "/media/web/equitybiz-landing": {
+  "/media/admall/admall-mark": {
+    "width": 256,
+    "height": 208
+  },
+  "/media/admall/brochure-cover": {
+    "width": 1080,
+    "height": 1440
+  },
+  "/media/admall/brands-into-businesses": {
+    "width": 1055,
+    "height": 1492
+  },
+  "/media/admall/brochure-experience": {
+    "width": 1080,
+    "height": 1526
+  },
+  "/media/admall/brochure-impact": {
+    "width": 1080,
+    "height": 1526
+  },
+  "/media/admall/brochure-partner": {
+    "width": 1080,
+    "height": 1620
+  },
+  "/media/admall/brochure-services": {
+    "width": 1080,
+    "height": 1528
+  },
+  "/media/admall/sbo-programme": {
+    "width": 1055,
+    "height": 1492
+  },
+  "/media/admall/strategic-marketing-poster": {
+    "width": 1054,
+    "height": 1492
+  },
+  "/media/admall/f4-navi-mumbai": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/media/admall/growth-system-cta": {
+    "width": 1080,
+    "height": 1440
+  },
+  "/media/admall/vision-to-growth": {
+    "width": 1080,
+    "height": 1440
+  },
+  "/media/admall/anant-chaturthi-poster": {
+    "width": 1080,
+    "height": 1424
+  },
+  "/media/admall/satellite-city-awards": {
+    "width": 1280,
+    "height": 854
+  },
+  "/media/admall/admall-brand-film.mp4": {
     "width": 1280,
     "height": 720
   },
-  "/media/web/equitybiz-dashboard": {
+  "/media/admall/admall-brand-film-poster": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/admall/admall-promo.mp4": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/admall/admall-promo-poster": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/admall/admall-growth-reel.mp4": {
+    "width": 720,
+    "height": 1280
+  },
+  "/media/admall/admall-growth-reel-poster": {
+    "width": 720,
+    "height": 1280
+  },
+  "/media/video/vworld-showreel.mp4": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/video/vworld-showreel-poster": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/graphic/design-solutions-rakhi": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/video/design-solutions-rakhi.mp4": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/video/design-solutions-rakhi-poster": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/graphic/equitybiz-approach": {
+    "width": 941,
+    "height": 1672
+  },
+  "/media/graphic/equitybiz-connect": {
+    "width": 1024,
+    "height": 1536
+  },
+  "/media/video/equitybiz-reel.mp4": {
+    "width": 720,
+    "height": 1280
+  },
+  "/media/video/equitybiz-reel-poster": {
+    "width": 720,
+    "height": 1280
+  },
+  "/media/website-captures/admall/desktop/admall-home-desktop": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/admall/desktop/admall-footer-desktop": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/admall/sections/admall-about-section": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/admall/sections/admall-services-section": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/admall/sections/admall-work-section": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/admall/sections/admall-contact-section": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/admall/mobile/admall-home-mobile": {
+    "width": 474,
+    "height": 1024
+  },
+  "/media/website-captures/admall/mobile/admall-services-mobile": {
+    "width": 474,
+    "height": 1024
+  },
+  "/media/website-captures/admall/mobile/admall-footer-mobile": {
+    "width": 474,
+    "height": 1024
+  },
+  "/media/website-captures/nivara/desktop/nivara-home-desktop": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/nivara/desktop/nivara-projects-listing-desktop": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/nivara/desktop/nivara-property-detail-desktop": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/nivara/desktop/nivara-footer-desktop": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/nivara/sections/nivara-track-record-section": {
+    "width": 920,
+    "height": 872
+  },
+  "/media/website-captures/nivara/sections/nivara-project-grid-section": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/nivara/sections/nivara-locality-hub-section": {
+    "width": 1024,
+    "height": 640
+  },
+  "/media/website-captures/nivara/sections/nivara-compare-section": {
+    "width": 920,
+    "height": 872
+  },
+  "/media/website-captures/nivara/mobile/nivara-home-mobile": {
+    "width": 474,
+    "height": 1024
+  },
+  "/media/website-captures/nivara/mobile/nivara-property-card-mobile": {
+    "width": 474,
+    "height": 1024
+  },
+  "/media/website-captures/nivara/mobile/nivara-locality-mobile": {
+    "width": 474,
+    "height": 1024
+  },
+  "/media/website-captures/equitybiz/desktop/equitybiz-hero-desktop": {
+    "width": 1280,
+    "height": 800
+  },
+  "/media/website-captures/equitybiz/sections/equitybiz-landing-section": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/website-captures/equitybiz/sections/equitybiz-dashboard-section": {
     "width": 1280,
     "height": 534
+  },
+  "/media/about/shubham-camera-portrait": {
+    "width": 1024,
+    "height": 1536
+  },
+  "/media/graphic/design-solutions-logo": {
+    "width": 1010,
+    "height": 346
+  },
+  "/media/graphic/design-solutions-card": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/3d/mayhcoo-turntable.mp4": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/3d/mayhcoo-turntable-poster": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/3d/mayhcoo-mhok-turntable.mp4": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/3d/mayhcoo-mhok-poster": {
+    "width": 1280,
+    "height": 720
+  },
+  "/media/3d/mayhcoo-label-v1": {
+    "width": 1400,
+    "height": 518
+  },
+  "/media/3d/mayhcoo-label-v2": {
+    "width": 1400,
+    "height": 518
+  },
+  "/media/3d/mayhcoo-label-v3": {
+    "width": 1400,
+    "height": 456
   }
 }

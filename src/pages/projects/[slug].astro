@@ -1,0 +1,330 @@
+---
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Film, Globe, Layers } from 'lucide-react';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Picture from '../../components/Picture.astro';
+import { projects } from '../../data/projects';
+import { withBase } from '../../lib/paths';
+import type { PortfolioProject } from '../../types/portfolio';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: PortfolioProject;
+}
+
+const { project } = Astro.props;
+const baseUrl = withBase('/');
+const relatedProjects = projects
+  .filter((p) => p.id !== project.id)
+  .sort((a, b) => Number(b.category === project.category) - Number(a.category === project.category))
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title={`${project.title} — Shubham Palkar`}
+  description={`${project.subtitle}. ${project.description}`}
+>
+  <Navbar />
+
+  <main id="main-content" class="pt-28 pb-24">
+    <article class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- Breadcrumb Return -->
+      <div data-reveal>
+        <a
+          href={`${baseUrl}#selected-work`}
+          class="inline-flex items-center gap-2 rounded-full border border-token-strong bg-surface-token px-4 py-2 font-mono text-xs ink-secondary transition hover:border-sky-400 hover:ink-primary"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 ink-accent" aria-hidden="true" />
+          <span>Back to Selected Work</span>
+        </a>
+      </div>
+
+      <!-- 1 & 2. Project Header & Category -->
+      <header data-reveal class="space-y-4 border-b border-token pb-8">
+        <div class="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.18em]">
+          <span class="rounded-full border border-token-strong bg-elevated-token px-3 py-1 ink-accent">
+            {project.categoryLabel}
+          </span>
+          <span class="ink-muted">{project.client}</span>
+          <span class="ink-muted">·</span>
+          <span class="ink-secondary">{project.year}</span>
+        </div>
+
+        <h1 class="hero-display-name font-extrabold tracking-tight text-titanium">
+          {project.title}
+        </h1>
+        <p class="max-w-3xl text-lg ink-secondary sm:text-xl">
+          {project.subtitle}
+        </p>
+      </header>
+
+      <!-- 3. Cinematic Project Hero (Video First if Available, Else Key Visual) -->
+      <section data-reveal aria-label="Project media hero" class="overflow-hidden rounded-3xl titanium-panel">
+        {
+          project.video ? (
+            <div class="bg-[#08090d]">
+              <video
+                src={withBase(project.video.src)}
+                poster={withBase(`${project.video.poster}.webp`)}
+                controls
+                preload="metadata"
+                playsinline
+                class="aspect-video w-full object-contain"
+              />
+            </div>
+          ) : (
+            <div class="bg-[#08090d]">
+              <Picture
+                base={project.thumbnail.base}
+                alt={project.thumbnail.alt}
+                priority={true}
+                sizes="(max-width: 1024px) 100vw, 1100px"
+                imgClassName="mx-auto max-h-[72dvh] w-full object-contain"
+              />
+            </div>
+          )
+        }
+      </section>
+
+      <!-- 4, 5, 6. Overview, Brief, My Contribution & Tools -->
+      <section data-reveal class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-7">
+          <div class="rounded-3xl titanium-panel p-6 sm:p-8 space-y-4">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] ink-accent">
+              Project Overview
+            </p>
+            <p class="text-base leading-relaxed ink-primary">{project.description}</p>
+
+            {
+              project.brief && (
+                <div class="border-t border-token pt-4">
+                  <p class="font-mono text-xs uppercase tracking-[0.18em] ink-muted">
+                    Creative Brief
+                  </p>
+                  <p class="mt-2 text-sm leading-relaxed ink-secondary">{project.brief}</p>
+                </div>
+              )
+            }
+          </div>
+
+          <div class="rounded-3xl titanium-panel p-6 sm:p-8">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] ink-accent">
+              Documented Execution &amp; Highlights
+            </p>
+            <ul class="mt-4 space-y-3 text-sm leading-relaxed ink-secondary">
+              {
+                project.highlights.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 ink-accent" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <aside class="space-y-6 lg:col-span-5">
+          <div class="rounded-3xl titanium-panel p-6 sm:p-8 space-y-5">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider ink-muted">
+                My Contribution / Role
+              </p>
+              <p class="mt-1.5 text-base font-semibold ink-primary">{project.role}</p>
+            </div>
+
+            <div class="border-t border-token pt-4">
+              <p class="font-mono text-[11px] uppercase tracking-wider ink-muted">
+                Tools &amp; Software
+              </p>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                {
+                  project.software.map((sw) => (
+                    <span class="rounded-lg border border-token-strong bg-elevated-token px-3 py-1 font-mono text-xs ink-primary">
+                      {sw}
+                    </span>
+                  ))
+                }
+              </div>
+            </div>
+
+            {
+              project.credits && project.credits.length > 0 && (
+                <div class="border-t border-token pt-4">
+                  <p class="font-mono text-[11px] uppercase tracking-wider ink-muted">
+                    Production Attribution
+                  </p>
+                  <ul class="mt-2 space-y-1 text-xs ink-secondary">
+                    {project.credits.map((c) => <li>{c}</li>)}
+                  </ul>
+                </div>
+              )
+            }
+
+            {
+              project.links && project.links.length > 0 && (
+                <div class="border-t border-token pt-4 flex flex-wrap gap-2.5">
+                  {project.links.map((lnk) => (
+                    <a
+                      href={lnk.external ? lnk.href : `${baseUrl}${lnk.href.replace(/^\/+/, '')}`}
+                      target={lnk.external ? '_blank' : undefined}
+                      rel={lnk.external ? 'noopener noreferrer' : undefined}
+                      class="btn-titanium-primary inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 text-xs"
+                    >
+                      {lnk.external && <Globe className="h-3.5 w-3.5" aria-hidden="true" />}
+                      <span>{lnk.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              )
+            }
+          </div>
+        </aside>
+      </section>
+
+      <!-- 7. Visual Gallery / Before-After Plate Comparison -->
+      {
+        project.beforeAfter && (
+          <section data-reveal class="space-y-4">
+            <h2 class="font-display text-2xl font-bold text-titanium">Plate Comparison</h2>
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+              <figure class="overflow-hidden rounded-2xl titanium-panel">
+                <Picture
+                  base={project.beforeAfter.before.base}
+                  alt={project.beforeAfter.before.alt}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  imgClassName="w-full h-auto object-cover"
+                />
+                <figcaption class="border-t border-token px-4 py-2.5 font-mono text-xs ink-secondary">
+                  {project.beforeAfter.beforeLabel}
+                </figcaption>
+              </figure>
+              <figure class="overflow-hidden rounded-2xl titanium-panel">
+                <Picture
+                  base={project.beforeAfter.after.base}
+                  alt={project.beforeAfter.after.alt}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  imgClassName="w-full h-auto object-cover"
+                />
+                <figcaption class="border-t border-token px-4 py-2.5 font-mono text-xs ink-accent">
+                  {project.beforeAfter.afterLabel}
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+        )
+      }
+
+      {
+        project.gallery && project.gallery.length > 0 && (
+          <section data-reveal class="space-y-5">
+            <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] ink-accent">
+              <Layers className="h-4 w-4" aria-hidden="true" />
+              <span>Visual Gallery ({project.gallery.length})</span>
+            </div>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {project.gallery.map((img, i) => (
+                <figure
+                  class={`overflow-hidden rounded-2xl titanium-panel ${
+                    i === 0 && project.gallery!.length % 2 === 1 ? 'md:col-span-2' : ''
+                  }`}
+                >
+                  <div class="bg-[#08090d]">
+                    <Picture
+                      base={img.base}
+                      alt={img.alt}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      imgClassName="mx-auto max-h-[60dvh] w-full object-contain"
+                    />
+                  </div>
+                  {img.caption && (
+                    <figcaption class="border-t border-token px-4 py-3 font-mono text-xs ink-secondary">
+                      {img.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <!-- 8. Additional Motion / Turntable Variants -->
+      {
+        project.additionalVideos && project.additionalVideos.length > 0 && (
+          <section data-reveal class="space-y-4">
+            <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] ink-accent">
+              <Film className="h-4 w-4" aria-hidden="true" />
+              <span>Additional Motion Renders</span>
+            </div>
+            <div class="grid grid-cols-1 gap-6">
+              {project.additionalVideos.map((vid) => (
+                <figure class="overflow-hidden rounded-2xl titanium-panel">
+                  <video
+                    src={withBase(vid.src)}
+                    poster={withBase(`${vid.poster}.webp`)}
+                    controls
+                    preload="none"
+                    playsinline
+                    class="aspect-video w-full bg-[#08090d] object-contain"
+                  />
+                  <figcaption class="border-t border-token px-5 py-3 font-mono text-xs ink-secondary">
+                    {vid.label}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <!-- 10. Related Projects -->
+      <section data-reveal class="border-t border-token pt-12 space-y-6">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-2xl font-bold text-titanium">Related Work</h2>
+          <a
+            href={`${baseUrl}#selected-work`}
+            class="font-mono text-xs uppercase tracking-wider ink-accent hover:underline"
+          >
+            View Full Archive
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {
+            relatedProjects.map((rel) => (
+              <a
+                href={withBase(`/projects/${rel.id}/`)}
+                class="group overflow-hidden rounded-2xl titanium-panel transition-transform duration-300 hover:-translate-y-1"
+              >
+                <div class="aspect-[16/10] w-full overflow-hidden bg-[#08090d]">
+                  <Picture
+                    base={rel.thumbnail.base}
+                    alt={rel.thumbnail.alt}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    imgClassName="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div class="p-4">
+                  <p class="font-mono text-[10px] uppercase tracking-wider ink-accent">
+                    {rel.categoryLabel}
+                  </p>
+                  <h3 class="mt-1 font-display text-base font-bold ink-primary group-hover:ink-accent">
+                    {rel.title}
+                  </h3>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

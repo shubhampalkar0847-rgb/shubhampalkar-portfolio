@@ -13,7 +13,7 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
   const [selectedId, setSelectedId] = useState<string>(comparables[0]?.id ?? projects[0]?.id ?? '');
   const [splitPct, setSplitPct] = useState<number>(52);
   const [activeVideoId, setActiveVideoId] = useState<string>(
-    projects.find((p) => p.video)?.id ?? ''
+    projects.find((p) => p.video)?.id ?? '',
   );
 
   const activeCompare = comparables.find((p) => p.id === selectedId) ?? comparables[0];
@@ -22,11 +22,11 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
 
   return (
     <div className="space-y-10">
-      {/* Interactive Before / After Comparison Stage */}
+      {/* Interactive Before / After Optical Wipe */}
       {activeCompare && activeCompare.beforeAfter && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="overflow-hidden rounded-3xl glass-panel p-3 sm:p-4">
+            <div className="overflow-hidden rounded-3xl editorial-surface p-3 sm:p-4">
               {/* Shot selector */}
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
                 <div className="flex flex-wrap gap-2">
@@ -39,24 +39,23 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
                         setSplitPct(50);
                       }}
                       aria-pressed={item.id === activeCompare.id}
-                      className={`min-h-9 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                      className={`min-h-9 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                         item.id === activeCompare.id
-                          ? 'bg-sky-400 text-slate-950'
-                          : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                          ? 'btn-editorial-primary'
+                          : 'border border-token bg-elevated-token ink-secondary hover:border-token-strong hover:text-[var(--text-ink)]'
                       }`}
                     >
                       {item.title}
                     </button>
                   ))}
                 </div>
-                <span className="font-mono text-[11px] text-slate-400">
+                <span className="font-mono text-[11px] ink-muted">
                   Drag slider or use arrow keys
                 </span>
               </div>
 
-              {/* Comparison Viewport */}
-              <div className="relative aspect-video w-full select-none overflow-hidden rounded-2xl bg-slate-950">
-                {/* AFTER Layer (full width underneath) */}
+              {/* Optical Wipe Viewport */}
+              <div className="relative aspect-video w-full select-none overflow-hidden rounded-2xl bg-[#07090e]">
                 <PictureReact
                   base={activeCompare.beforeAfter.after.base}
                   alt={activeCompare.beforeAfter.after.alt}
@@ -65,7 +64,6 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
                   imgClassName="h-full w-full object-cover"
                 />
 
-                {/* BEFORE Layer (clipped via inset clip-path for zero layout shift) */}
                 <div
                   className="absolute inset-0 overflow-hidden"
                   style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
@@ -79,26 +77,25 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
                   />
                 </div>
 
-                {/* Labels */}
-                <span className="pointer-events-none absolute top-3 left-3 rounded-full glass-pill px-3 py-1 font-mono text-[11px] font-medium text-white">
+                {/* High-contrast optical plate pills */}
+                <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[#090b10]/85 border border-white/15 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
                   {activeCompare.beforeAfter.beforeLabel}
                 </span>
-                <span className="pointer-events-none absolute top-3 right-3 rounded-full border border-sky-400/40 bg-sky-500/20 px-3 py-1 font-mono text-[11px] font-medium text-sky-200 backdrop-blur-md">
+                <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-[#090b10]/85 border border-sky-400/50 px-3 py-1 font-mono text-[11px] font-medium text-sky-300 backdrop-blur-md">
                   {activeCompare.beforeAfter.afterLabel}
                 </span>
 
-                {/* Vertical Divider Handle */}
+                {/* Vertical Wipe Handle */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 w-0.5 bg-sky-300 shadow-[0_0_16px_rgba(56,189,248,0.9)]"
+                  className="pointer-events-none absolute inset-y-0 w-0.5 bg-sky-300"
                   style={{ left: `${splitPct}%` }}
                 >
-                  <div className="absolute top-1/2 left-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-sky-300 bg-slate-950/90 text-sky-300 shadow-lg">
+                  <div className="absolute top-1/2 left-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-sky-300 bg-[#090b10]/95 text-sky-300 shadow-lg">
                     <MoveHorizontal className="h-4 w-4" />
                   </div>
                 </div>
 
-                {/* Accessible Range Slider Overlay */}
                 <label className="sr-only" htmlFor="vfx-compare-slider">
                   Before and after comparison split percentage
                 </label>
@@ -116,38 +113,38 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
           </div>
 
           {/* Active Shot Technical Breakdown */}
-          <div className="flex flex-col justify-between rounded-3xl glass-panel p-6 lg:col-span-4">
+          <div className="flex flex-col justify-between rounded-3xl editorial-surface p-6 lg:col-span-4">
             <div>
-              <div className="flex items-center gap-2 font-mono text-xs text-sky-300">
+              <div className="flex items-center gap-2 font-mono text-xs ink-accent">
                 <Layers className="h-4 w-4" aria-hidden="true" />
                 <span>{activeCompare.role}</span>
               </div>
-              <h3 className="mt-2 font-display text-2xl font-bold text-white">
+              <h3 className="mt-2 font-display text-2xl font-bold ink-primary">
                 {activeCompare.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
+              <p className="mt-3 text-sm leading-relaxed ink-secondary">
                 {activeCompare.description}
               </p>
 
-              <ul className="mt-5 space-y-2.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+              <ul className="mt-5 space-y-2.5 text-xs leading-relaxed ink-primary sm:text-sm">
                 {activeCompare.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 ink-accent" aria-hidden="true" />
                     <span>{h}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-6 border-t border-white/10 pt-4">
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            <div className="mt-6 border-t border-token pt-4">
+              <p className="mb-2 font-mono text-[11px] uppercase tracking-wider ink-muted">
                 Compositing Pipeline
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {activeCompare.software.map((sw) => (
                   <span
                     key={sw}
-                    className="rounded-md border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 font-mono text-xs text-sky-200"
+                    className="rounded-md border border-token bg-elevated-token px-2.5 py-1 font-mono text-xs ink-primary"
                   >
                     {sw}
                   </span>
@@ -158,15 +155,15 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
         </div>
       )}
 
-      {/* Nuke & Silhouette Breakdown Videos */}
+      {/* Nuke & Silhouette Breakdown Tapes */}
       {activeVideoProj && activeVideoProj.video && (
-        <div className="rounded-3xl glass-panel p-5 sm:p-7">
+        <div className="rounded-3xl editorial-surface p-5 sm:p-7">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-wider text-violet-300">
-                Nuke & Silhouette FX Breakdown Reels
+              <p className="font-mono text-xs uppercase tracking-wider ink-accent">
+                Nuke &amp; Silhouette FX Breakdown Tapes
               </p>
-              <h3 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
+              <h3 className="mt-1 font-display text-xl font-bold ink-primary sm:text-2xl">
                 {activeVideoProj.title}
               </h3>
             </div>
@@ -177,10 +174,10 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
                   type="button"
                   onClick={() => setActiveVideoId(vb.id)}
                   aria-pressed={vb.id === activeVideoProj.id}
-                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                     vb.id === activeVideoProj.id
-                      ? 'bg-violet-500 text-white'
-                      : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                      ? 'btn-editorial-primary'
+                      : 'border border-token bg-elevated-token ink-secondary hover:border-token-strong hover:text-[var(--text-ink)]'
                   }`}
                 >
                   <Play className="h-3 w-3 fill-current" aria-hidden="true" />
@@ -190,7 +187,7 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
+          <div className="overflow-hidden rounded-2xl border border-token bg-[#06080c]">
             <video
               key={activeVideoProj.id}
               src={withBase(activeVideoProj.video.src)}

@@ -3,119 +3,117 @@ import type { ProfileData } from '../types/portfolio';
 export const profile: ProfileData = {
   name: 'Shubham Palkar',
   fullName: 'Shubham Sandeep Palkar',
-  tagline: 'Visual Designer · Video Editor · Motion Graphics Artist · VFX Compositor',
-  heroHeadline: 'I CREATE WHAT YOU IMAGINE.',
+  tagline: 'Multimedia & Digital Creative Specialist',
+  shortPositioning:
+    'I bring ideas to life through visual design, motion, video and digital experiences.',
+  supportingText:
+    'I create visual identities, compelling videos, motion-driven stories and digital experiences that connect creativity with purpose.',
+  introTransitionLine: 'Designing visuals. Creating experiences.',
+  heroHeadline: 'SHUBHAM PALKAR',
   roles: [
-    'Visual Designer',
-    'Video Editor',
-    'Motion Graphics Artist',
-    'VFX Compositor',
+    'Graphic Design',
+    'Video Editing',
+    'Motion Graphics',
+    'VFX & Digital Media',
   ],
   location: 'Navi Mumbai, Maharashtra, India',
   email: 'shubhampalkar0847@gmail.com',
   phone: '+91 7021461238',
   resumePath: '/Shubham-Palkar-Resume.pdf',
+  heroCameraPortrait: {
+    base: '/media/about/shubham-camera-portrait',
+    alt: 'Shubham Palkar holding a Canon EOS DSLR camera in studio light',
+  },
   portrait: {
     base: '/media/about/shubham-portrait',
-    alt: 'Shubham Palkar seated at his workstation in a teal-lit studio',
+    alt: 'Shubham Palkar seated at his editing workstation',
   },
   bio: [
-    'Creative and detail-oriented VFX Compositor, Motion Designer, and Visual Storyteller based in Navi Mumbai with hands-on experience across Foundry Nuke, Silhouette FX, Premiere Pro, After Effects, Maya, Blender, Photoshop, and Illustrator.',
-    'From multi-pass CG spacecraft compositing and studio green-screen integration to commercial motion campaigns, brand identities, and web UI systems, every frame is built with technical precision and cinematic intent.',
-  ],
-  experience: [
-    {
-      role: 'VFX Compositor, Motion Artist & Visual Designer',
-      company: 'Freelance & Studio Productions',
-      period: '2025 – Present',
-      duration: 'Ongoing',
-      highlights: [
-        'Delivered Foundry Nuke green-screen keying, cleanplate/roto pipelines in Silhouette FX, and multi-pass EXR spacecraft compositing.',
-        'Directed end-to-end video editing, motion graphics, and brand visuals for EquityBiz, Zehrila Dhuaan, and AdMall India / Hrida Miss & Mrs Thane 2026.',
-        'Created 3D architectural and environment lookdev studies in Autodesk Maya and Blender.',
-      ],
-    },
-    {
-      role: 'Junior Graphic Designer',
-      company: 'Design Solution, Design and Print',
-      period: 'Sep 2024 – May 2025',
-      duration: '8 Months',
-      highlights: [
-        'Designed high-converting social media campaigns, festive product posters, and print creatives while maintaining strict brand consistency.',
-        'Collaborated directly with clients to translate briefs into cohesive visual campaigns and commercial motion ads.',
-        'Worked daily across Adobe Photoshop, Illustrator, and CorelDRAW for print-ready and digital deliverables.',
-      ],
-    },
+    "Hi, I'm Shubham Palkar — a multidisciplinary creative professional working across graphic design, video editing, motion graphics and digital media.",
+    'My work combines visual storytelling, design thinking and technology. From brand identities and promotional campaigns to video production and digital experiences, I enjoy transforming ideas into compelling visual communication.',
+    'I have worked across creative production and digital marketing environments, developing a practical understanding of how visual content supports brands and businesses.',
   ],
   education: [
     {
       title: 'Diploma in Mechanical Engineering',
-      institution: 'Maharashtra State Board of Technical Education',
       score: '85%',
     },
+  ],
+  experience: [
     {
-      title: 'HSC (12th)',
-      institution: 'Maharashtra State Board',
-      score: '52.77%',
+      id: 'design-solution',
+      company: 'Design Solution',
+      period: '2023 – 2025',
+      role: 'Creative Designer / Multimedia Designer',
+      summary:
+        'Worked on creative and visual production, developing practical experience in graphic design, multimedia content and digital communication.',
+      contributions: [
+        'Studio visual identity & brand mark refinements',
+        'Social & festive brand motion commercials',
+        'Print-ready packaging labels, layout proofs & promotional collateral',
+      ],
+      linkedProjectIds: [
+        'design-solutions-identity',
+        'design-solutions-rakhi-film',
+        'mayhcoo-bottle-turntable',
+      ],
     },
     {
-      title: 'SSC (10th)',
-      institution: 'Maharashtra State Board',
-      score: '74.26%',
+      id: 'admall-india',
+      company: 'ADMALL INDIA',
+      period: 'May 2026 – Present',
+      editableNote: 'Joined approx. 6 months ago (timeline editable)',
+      role: 'Multimedia & Digital Creative Specialist',
+      summary:
+        'Working across multimedia production, brand communication, digital creative development and marketing content.',
+      contributions: [
+        'Brand identity and visual communication',
+        'Graphic design and social media creatives',
+        'Promotional campaigns',
+        'Brochures and presentations',
+        'Video editing and promotional videos',
+        'Scripts and storyboards',
+        'AI-assisted visual content production',
+        'Website planning and implementation',
+        'Real-estate marketing creatives',
+        'Interior branding and business identity',
+        'Digital marketing and creative strategy support',
+      ],
+      linkedProjectIds: [
+        'admall-web-platform',
+        'admall-brand-brochure-system',
+        'admall-strategic-campaigns',
+        'admall-brand-film-motion',
+        'satellite-city-awards-brochure',
+        'vworld-architectural-showreel',
+        'hrida-thane-event',
+        'nivara-portal-ui',
+        'equitybiz-web-platform',
+      ],
     },
   ],
-  softwareGroups: [
-    {
-      group: 'VFX & Finishing',
-      items: [
-        { name: 'Foundry Nuke', focus: 'Node Compositing, Keying, Multi-Pass AOV' },
-        { name: 'Silhouette FX', focus: 'Precision Rotoscoping, Alpha & Matte Cleanup' },
-      ],
-    },
-    {
-      group: 'Video & Motion',
-      items: [
-        { name: 'Adobe Premiere Pro', focus: 'Narrative Editing, Color & Sound Sync' },
-        { name: 'Adobe After Effects', focus: 'Motion Graphics, Title Design & VFX' },
-      ],
-    },
-    {
-      group: '3D & Lookdev',
-      items: [
-        { name: 'Autodesk Maya', focus: 'Hard-Surface Modeling, AOV Rendering' },
-        { name: 'Blender', focus: 'Isometric Scenes, Terrain & Cycles Renders' },
-      ],
-    },
-    {
-      group: 'Graphic & Brand Design',
-      items: [
-        { name: 'Adobe Photoshop', focus: 'Key Art, Retouching & Campaign Visuals' },
-        { name: 'Adobe Illustrator', focus: 'Vector Identity, Print & UI Graphics' },
-        { name: 'CorelDRAW', focus: 'Print Production & Packaging Layouts' },
-      ],
-    },
+  creativeSoftware: [
+    'Adobe Photoshop',
+    'Adobe Illustrator',
+    'Adobe Premiere Pro',
+    'Adobe After Effects',
+    'Adobe Media Encoder',
+    'Nuke',
+    'Silhouette',
+    'Autodesk Maya',
   ],
-  capabilities: [
-    {
-      title: 'VFX Compositing & Keying',
-      description: 'Seamless green-screen extraction, light-wrap integration, atmospheric FX layering, and multi-pass CG AOV assembly in Nuke.',
-      icon: 'layers',
-    },
-    {
-      title: 'Precision Rotoscoping',
-      description: 'Frame-accurate articulated mattes, edge spill control, and clean alpha extraction in Silhouette FX for live-action plates.',
-      icon: 'scissors',
-    },
-    {
-      title: 'Video Editing & Motion',
-      description: 'Cinematic showreels, awareness films, commercial reels, and kinetic typography crafted in Premiere Pro and After Effects.',
-      icon: 'film',
-    },
-    {
-      title: '3D Lookdev & Brand UI',
-      description: 'Hard-surface spacecraft, isometric scenes, and Blender environments paired with modern brand systems and web interfaces.',
-      icon: 'box',
-    },
+  creativeDisciplines: [
+    'Graphic Design',
+    'Visual Communication',
+    'Branding',
+    'Video Editing',
+    'Motion Graphics',
+    'VFX',
+    'Storyboarding',
+    'Promotional Content',
+    'AI-assisted Content Creation',
+    'Digital Creative Production',
+    'Website Planning',
   ],
   socials: [
     {
@@ -133,18 +131,11 @@ export const profile: ProfileData = {
       configured: true,
     },
     {
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/search/results/all/?keywords=Shubham%20Palkar%20VFX',
-      handle: 'Shubham Palkar',
-      platform: 'linkedin',
-      configured: false,
-    },
-    {
       label: 'Instagram',
-      href: 'https://www.instagram.com/',
-      handle: '@shubhampalkar.vfx',
+      href: 'https://www.instagram.com/shubhampalkar/',
+      handle: '@shubhampalkar',
       platform: 'instagram',
-      configured: false,
+      configured: true,
     },
   ],
 };

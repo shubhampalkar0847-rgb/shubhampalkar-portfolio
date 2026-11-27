@@ -1,148 +1,166 @@
 ---
-import { Award, Briefcase, GraduationCap, Layers, Scissors, Film, Box } from 'lucide-react';
+import { Briefcase, GraduationCap, Layers, Wrench } from 'lucide-react';
 import { profile } from '../data/profile';
 import Picture from './Picture.astro';
-
-const iconMap = {
-  layers: Layers,
-  scissors: Scissors,
-  film: Film,
-  box: Box,
-} as const;
+import { withBase } from '../lib/paths';
 ---
 
-<div class="space-y-12">
-  <!-- Intro + Portrait -->
-  <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+<div class="space-y-14">
+  <!-- Intro + Original Canon Camera Portrait -->
+  <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
     <div data-reveal class="lg:col-span-5">
-      <div class="relative mx-auto max-w-sm overflow-hidden rounded-3xl glass-panel p-2.5 lg:max-w-none">
-        <Picture
-          base={profile.portrait.base}
-          alt={profile.portrait.alt}
-          sizes="(max-width: 1024px) 90vw, 38vw"
-          imgClass="aspect-[5/6] w-full rounded-2xl object-cover object-top"
-        />
-        <div class="mt-3 flex items-center justify-between px-2 pb-1">
+      <div class="relative mx-auto max-w-sm overflow-hidden rounded-3xl titanium-panel p-3 lg:max-w-none">
+        <div data-parallax-depth class="overflow-hidden rounded-2xl bg-[#08090d]">
+          <Picture
+            base={profile.heroCameraPortrait.base}
+            alt={profile.heroCameraPortrait.alt}
+            sizes="(max-width: 1024px) 90vw, 38vw"
+            imgClassName="aspect-[4/5] w-full object-cover object-[50%_18%]"
+          />
+        </div>
+        <div class="mt-3.5 flex items-center justify-between px-2 pb-1">
           <div>
-            <p class="font-display text-base font-bold text-white">{profile.fullName}</p>
-            <p class="font-mono text-xs text-sky-300">{profile.location}</p>
+            <p class="font-display text-base font-bold ink-primary">{profile.fullName}</p>
+            <p class="font-mono text-xs ink-muted">{profile.location}</p>
           </div>
-          <span class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
-            Available
+          <span class="rounded-full border border-token-strong bg-elevated-token px-3 py-1 font-mono text-[11px] ink-accent">
+            Visual Creator
           </span>
         </div>
       </div>
     </div>
 
     <div data-reveal class="space-y-6 lg:col-span-7">
-      <div class="rounded-3xl glass-panel p-6 sm:p-8">
-        <p class="font-mono text-xs uppercase tracking-wider text-sky-400">
-          Creative Profile
-        </p>
-        <h3 class="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
-          Bridging Technical Compositing with Visual Storytelling
-        </h3>
-        <div class="mt-4 space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+      <div class="rounded-3xl titanium-panel p-6 sm:p-8 lg:p-10 space-y-5">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] ink-accent">
+            About Me · {profile.tagline}
+          </p>
+          <h3 class="mt-2 font-display text-2xl font-bold tracking-tight text-titanium sm:text-3xl">
+            {profile.shortPositioning}
+          </h3>
+        </div>
+
+        <div class="space-y-4 text-sm leading-relaxed ink-secondary sm:text-base">
           {profile.bio.map((para) => <p>{para}</p>)}
         </div>
 
-        <div class="mt-6 grid grid-cols-1 gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
-          <div class="flex items-start gap-3">
-            <Award className="mt-0.5 h-5 w-5 shrink-0 text-violet-400" aria-hidden="true" />
-            <div>
-              <p class="text-sm font-semibold text-white">State-Level Athlete (U-17)</p>
-              <p class="text-xs text-slate-400">Shot Put · Discus Throw · Football</p>
+        <!-- Clean Education Entry (Diploma in Mechanical Engineering — 85% only) -->
+        <div class="border-t border-token pt-6">
+          <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] ink-muted">
+            Education
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-token bg-elevated-token px-5 py-4">
+            <div class="flex items-center gap-3">
+              <GraduationCap className="h-5 w-5 shrink-0 ink-accent" aria-hidden="true" />
+              <p class="text-sm font-semibold ink-primary sm:text-base">
+                {profile.education[0].title}
+              </p>
             </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
-            <div>
-              <p class="text-sm font-semibold text-white">{profile.education[0].title}</p>
-              <p class="text-xs text-slate-400">MSBTE · {profile.education[0].score}</p>
-            </div>
+            <span class="rounded-full border border-token-strong bg-surface-token px-3.5 py-1 font-mono text-xs font-semibold ink-accent">
+              {profile.education[0].score}
+            </span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Creative Capabilities -->
-  <div data-reveal class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    {
-      profile.capabilities.map((cap) => {
-        const Icon = iconMap[cap.icon as keyof typeof iconMap] ?? Layers;
-        return (
-          <div class="rounded-2xl glass-panel p-5 transition hover:border-sky-400/35">
-            <span class="grid h-10 w-10 place-items-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sky-300">
-              <Icon className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h3 class="mt-4 font-display text-lg font-bold text-white">{cap.title}</h3>
-            <p class="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
-              {cap.description}
-            </p>
-          </div>
-        );
-      })
-    }
-  </div>
-
-  <!-- Experience & Software Matrix -->
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-    <!-- Experience -->
-    <div data-reveal class="rounded-3xl glass-panel p-6 sm:p-8 lg:col-span-6">
-      <div class="mb-6 flex items-center gap-2.5">
-        <Briefcase className="h-5 w-5 text-sky-400" aria-hidden="true" />
-        <h3 class="font-display text-xl font-bold text-white">Experience</h3>
+  <!-- Professional Experience Timeline -->
+  <div data-reveal class="rounded-3xl titanium-panel p-6 sm:p-8 lg:p-10">
+    <div class="mb-8 flex items-center gap-2.5 border-b border-token pb-5">
+      <Briefcase className="h-5 w-5 ink-accent" aria-hidden="true" />
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] ink-muted">
+          Professional Timeline
+        </p>
+        <h3 class="mt-1 font-display text-2xl font-bold ink-primary">
+          Production &amp; Agency Experience
+        </h3>
       </div>
-
-      <ol class="space-y-6 border-l border-white/15 pl-5">
-        {
-          profile.experience.map((exp) => (
-            <li class="relative">
-              <span
-                aria-hidden="true"
-                class="absolute top-1.5 -left-[25px] h-2.5 w-2.5 rounded-full bg-sky-400 ring-4 ring-slate-950"
-              />
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-xs text-sky-300">{exp.period}</span>
-                <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
-                  {exp.duration}
-                </span>
-              </div>
-              <h4 class="mt-1.5 font-display text-lg font-bold text-white">{exp.role}</h4>
-              <p class="text-sm font-medium text-violet-300">{exp.company}</p>
-              <ul class="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                {exp.highlights.map((item) => (
-                  <li>• {item}</li>
-                ))}
-              </ul>
-            </li>
-          ))
-        }
-      </ol>
     </div>
 
-    <!-- Software Skills -->
-    <div data-reveal class="rounded-3xl glass-panel p-6 sm:p-8 lg:col-span-6">
-      <h3 class="mb-6 font-display text-xl font-bold text-white">
-        Software & Production Stack
-      </h3>
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {
-          profile.softwareGroups.map((grp) => (
-            <div class="rounded-2xl border border-white/8 bg-white/3 p-4">
-              <h4 class="font-mono text-xs uppercase tracking-wider text-sky-300">
-                {grp.group}
-              </h4>
-              <ul class="mt-3 space-y-2.5">
-                {grp.items.map((tool) => (
-                  <li>
-                    <p class="text-sm font-semibold text-white">{tool.name}</p>
-                    <p class="text-xs text-slate-400">{tool.focus}</p>
-                  </li>
-                ))}
-              </ul>
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+      {
+        profile.experience.map((exp, idx) => (
+          <div class="flex flex-col justify-between rounded-2xl border border-token bg-surface-token p-6 space-y-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs uppercase tracking-wider ink-accent">
+                  Experience 0{idx + 1} · {exp.company}
+                </span>
+                <span class="rounded-full border border-token-strong bg-elevated-token px-3 py-0.5 font-mono text-[11px] ink-secondary">
+                  {exp.period}
+                </span>
+              </div>
+
+              <h4 class="font-display text-xl font-bold ink-primary">{exp.role}</h4>
+              <p class="text-sm leading-relaxed ink-secondary">{exp.summary}</p>
+
+              <div class="border-t border-token pt-4">
+                <p class="mb-2.5 font-mono text-[11px] uppercase tracking-wider ink-muted">
+                  My Documented Contributions
+                </p>
+                <ul class="grid grid-cols-1 gap-1.5 text-xs leading-relaxed ink-secondary sm:grid-cols-2">
+                  {exp.contributions.map((item) => (
+                    <li>• {item}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
+
+            {exp.linkedProjectIds.length > 0 && (
+              <div class="border-t border-token pt-4">
+                <p class="mb-2 font-mono text-[10px] uppercase tracking-wider ink-muted">
+                  Related Portfolio Case Studies
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  {exp.linkedProjectIds.slice(0, 4).map((pid) => (
+                    <a
+                      href={withBase(`/projects/${pid}/`)}
+                      class="rounded-full border border-token-strong bg-elevated-token px-3 py-1 font-mono text-[11px] ink-accent transition-[border-color] duration-200 hover:border-sky-400"
+                    >
+                      {pid.replace(/-/g, ' ')}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Skills & Creative Software (Zero fake ratings or percentages) -->
+  <div data-reveal-group class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div data-reveal-item class="rounded-3xl titanium-panel p-6 sm:p-8 lg:col-span-5">
+      <div class="mb-6 flex items-center gap-2.5">
+        <Wrench className="h-5 w-5 ink-accent" aria-hidden="true" />
+        <h3 class="font-display text-xl font-bold ink-primary">Creative Software</h3>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {
+          profile.creativeSoftware.map((tool) => (
+            <div class="rounded-xl border border-token bg-elevated-token px-4 py-3 text-sm font-medium ink-primary">
+              {tool}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div data-reveal-item class="rounded-3xl titanium-panel p-6 sm:p-8 lg:col-span-7">
+      <div class="mb-6 flex items-center gap-2.5">
+        <Layers className="h-5 w-5 ink-accent" aria-hidden="true" />
+        <h3 class="font-display text-xl font-bold ink-primary">Creative Disciplines</h3>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        {
+          profile.creativeDisciplines.map((disc) => (
+            <span class="rounded-full border border-token-strong bg-elevated-token px-4 py-2 text-xs font-medium ink-secondary sm:text-sm">
+              {disc}
+            </span>
           ))
         }
       </div>

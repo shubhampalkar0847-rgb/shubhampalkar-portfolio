@@ -6,6 +6,8 @@ import SectionHeader from '../components/SectionHeader.astro';
 import AboutSection from '../components/AboutSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import { SelectedWork } from '../components/SelectedWork';
+import { AdmallCaseStudy } from '../components/AdmallCaseStudy';
+import { NivaraCaseStudy } from '../components/NivaraCaseStudy';
 import { GraphicGallery } from '../components/GraphicGallery';
 import { VideoMotionSection } from '../components/VideoMotionSection';
 import { VfxSection } from '../components/VfxSection';
@@ -39,32 +41,54 @@ import {
       <SelectedWork client:idle projects={projects} />
     </section>
 
-    <!-- 3. GRAPHIC DESIGN -->
-    <section id="graphic-design" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <!-- 3. ADMALL INDIA — FEATURED CLIENT CASE STUDY -->
+    <section id="admall-india" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <SectionHeader
         index="02"
+        eyebrow="Major Client Case Study"
+        title="ADMALL INDIA — Brand, Campaigns & Web"
+        description="Dedicated 10-part agency case study presenting ADMALL INDIA’s official identity, brochures, social creatives, brand films, and live website captures."
+      />
+      <AdmallCaseStudy client:visible />
+    </section>
+
+    <!-- 4. NIVARA PROPERTIES — LOCAL WORDPRESS CASE STUDY -->
+    <section id="nivara-properties" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <SectionHeader
+        index="03"
+        eyebrow="WordPress Case Study · Local Dev"
+        title="NIVARA PROPERTIES — Real Estate Platform"
+        description="Dedicated WordPress architecture showcase from LocalWP (http://nivara-properties.local/), highlighting buyer search, locality hubs, and dev sandbox cards."
+      />
+      <NivaraCaseStudy client:visible />
+    </section>
+
+    <!-- 5. GRAPHIC DESIGN -->
+    <section id="graphic-design" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <SectionHeader
+        index="04"
         eyebrow="Graphic Design"
         title="Campaign Key Art & Brand Systems"
-        description="Masonry showcase of print collateral, festive product carousels, theatrical key art, and corporate visual identities."
+        description="Masonry showcase of agency brochures, event literature, corporate brand collateral, and film key art."
       />
       <GraphicGallery client:visible projects={graphicProjects} />
     </section>
 
-    <!-- 4. VIDEO & MOTION -->
+    <!-- 6. VIDEO & MOTION -->
     <section id="video-motion" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <SectionHeader
-        index="03"
+        index="05"
         eyebrow="Video & Motion"
         title="Showreels, Films & Motion Ads"
-        description="Narrative short-film editing, commercial spots, and kinetic event packages cut in Premiere Pro and After Effects."
+        description="Narrative short-film editing, agency brand films, festive commercials, and architectural studio showreels."
       />
       <VideoMotionSection client:visible projects={videoProjects} />
     </section>
 
-    <!-- 5. VFX & COMPOSITING -->
+    <!-- 7. VFX & COMPOSITING -->
     <section id="vfx-compositing" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <SectionHeader
-        index="04"
+        index="06"
         eyebrow="VFX & Compositing"
         title="Nuke & Silhouette FX Breakdowns"
         description="Interactive before/after wipes comparing raw plates and diffuse passes against keyed, graded, and roto-isolated finals."
@@ -72,46 +96,46 @@ import {
       <VfxSection client:visible projects={vfxProjects} />
     </section>
 
-    <!-- 6. 3D & DIGITAL ART -->
+    <!-- 8. 3D & DIGITAL ART -->
     <section id="three-d-art" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <SectionHeader
-        index="05"
-        eyebrow="3D & Digital Art"
-        title="Modeling, Lookdev & Environments"
-        description="Real-time WebGL topology inspection paired with Maya and Blender architectural, vehicular, and sci-fi renders."
+        index="07"
+        eyebrow="3D & Product Presentation"
+        title="Product Turntables, Modeling & Lookdev"
+        description="Featured Mayhcoo 3D packaging turntables alongside interactive WebGL inspection and Maya and Blender environments."
       />
       <ThreeDGallery client:visible projects={threeDProjects} />
     </section>
 
-    <!-- 7. WEB & UI -->
+    <!-- 9. WEB & UI -->
     <section id="web-ui" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <SectionHeader
-        index="06"
+        index="08"
         eyebrow="Web & UI"
         title="Digital Product & Portal Interfaces"
-        description="Desktop and mobile interface previews combining editorial clarity with operational CRM dashboards."
+        description="Genuine desktop and mobile interface captures across ADMALL INDIA, EquityBiz Advisory & CRM, and Nivara Properties."
       />
       <WebUiSection client:visible projects={webProjects} />
     </section>
 
-    <!-- 8. ABOUT -->
+    <!-- 10. ABOUT, EDUCATION & EXPERIENCE -->
     <section id="about" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <SectionHeader
-        index="07"
-        eyebrow="About"
-        title="Craft, Pipeline & Experience"
-        description="Background, production experience, software mastery, and creative capabilities across post-production and design."
+        index="09"
+        eyebrow="About, Experience & Skills"
+        title="Multidisciplinary Craft & Experience"
+        description="Professional introduction, Diploma in Mechanical Engineering (85%), experience at Design Solution and ADMALL INDIA, and creative software stack."
       />
       <AboutSection />
     </section>
 
-    <!-- 9. CONTACT -->
+    <!-- 11. CONTACT -->
     <section id="contact" class="section-defer mx-auto max-w-7xl px-4 pt-16 pb-20 sm:px-6 lg:px-8">
       <SectionHeader
-        index="08"
+        index="10"
         eyebrow="Contact"
         title="Start a Conversation"
-        description="Available for full-time studio positions, production houses, and select creative commissions."
+        description="Reach out via email, phone, Instagram (@shubhampalkar), or resume PDF."
       />
       <ContactSection />
     </section>

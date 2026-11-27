@@ -1,137 +1,205 @@
 ---
-import { ArrowDownRight, Download, Sparkles, Play } from 'lucide-react';
-import { HeroScene } from './HeroScene';
+import { ArrowDownRight, ArrowDown, Film, Pause, Play } from 'lucide-react';
 import { profile } from '../data/profile';
 import { withBase } from '../lib/paths';
+import Picture from './Picture.astro';
+
+const showreelVideoSrc = withBase('/media/video/showreel-2026.mp4');
+const showreelPosterBase = '/media/video/showreel-2026-poster';
+const showreelPosterWebp = withBase(`${showreelPosterBase}.webp`);
 ---
 
 <section
   id="hero"
-  class="relative flex min-h-[100dvh] items-center overflow-hidden pt-24 pb-16 sm:pt-28"
+  class="relative flex min-h-[100dvh] flex-col justify-between overflow-hidden pt-24 pb-8 sm:pt-28 sm:pb-10"
 >
-  <!-- Subtle ambient grid + gradient blooms -->
+  <!-- Calibration Grid Backdrop -->
   <div
-    data-parallax-hero
+    data-hero-bg
     aria-hidden="true"
-    class="cinema-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_40%,transparent_100%)]"
-  ></div>
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-sky-500/15 blur-[120px]"
-  ></div>
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute right-1/6 bottom-12 h-96 w-96 rounded-full bg-violet-500/15 blur-[120px]"
+    class="cinema-grid pointer-events-none absolute inset-0 opacity-55 [mask-image:radial-gradient(ellipse_78%_70%_at_50%_40%,#000_30%,transparent_100%)]"
   ></div>
 
-  <!-- Lazy-loaded Three.js Interactive 3D Object -->
-  <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <HeroScene client:idle />
-  </div>
+  <!-- Main Editorial Video-Led Hero Composition -->
+  <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Left Identity & Narrative Column -->
+      <div class="order-1 lg:col-span-5 space-y-5">
+        <div
+          data-hero-role
+          class="inline-flex max-w-full items-center gap-2.5 rounded-full glass-pill px-4 py-1.5 text-[11px] font-medium sm:text-xs"
+        >
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" aria-hidden="true"></span>
+          <span class="font-mono uppercase tracking-[0.14em] ink-secondary">
+            Visual Designer · Video Editor · VFX Artist
+          </span>
+        </div>
 
-  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="max-w-3xl">
-      <div
-        data-hero-reveal
-        class="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 text-xs font-medium text-sky-200"
-      >
-        <Sparkles className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
-        <span class="font-mono uppercase tracking-wider text-slate-300">
-          {profile.name}
-        </span>
-        <span class="text-slate-600" aria-hidden="true">•</span>
-        <span class="text-sky-300">{profile.location}</span>
+        <div class="overflow-hidden">
+          <h1
+            data-hero-title
+            class="hero-display-name font-extrabold tracking-tight text-titanium"
+          >
+            SHUBHAM <br />
+            <span class="text-titanium-accent">PALKAR</span>
+          </h1>
+        </div>
+
+        <p
+          data-hero-tagline
+          class="max-w-lg text-sm leading-relaxed ink-secondary sm:text-base"
+        >
+          {profile.shortPositioning} Crafting brand identities, narrative films, motion systems, Nuke compositing, and 3D product visuals.
+        </p>
+
+        <!-- Primary Actions: View Selected Work & Contact -->
+        <div data-hero-actions class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#selected-work"
+            data-magnetic
+            class="btn-titanium-primary group inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-2.5 text-sm"
+          >
+            <span>View Selected Work</span>
+            <ArrowDownRight
+              className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
+
+          <a
+            href="#contact"
+            data-magnetic
+            class="btn-titanium-secondary inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm"
+          >
+            <span>Contact</span>
+          </a>
+        </div>
       </div>
 
-      <h1 data-hero-reveal class="hero-headline font-extrabold tracking-tight text-white">
-        I CREATE <br />
-        <span class="text-gradient-electric">WHAT YOU IMAGINE.</span>
-      </h1>
-
-      <p
-        data-hero-reveal
-        class="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg"
-      >
-        <strong class="font-semibold text-white">{profile.name}</strong> —{' '}
-        {profile.tagline}. Crafting cinematic VFX composites in Nuke, precision
-        rotoscoping in Silhouette FX, motion narratives, and interactive 3D worlds.
-      </p>
-
-      <!-- Discipline tags -->
-      <ul
-        data-hero-reveal
-        class="mt-6 flex flex-wrap gap-2 font-mono text-xs text-slate-300"
-      >
-        {
-          profile.roles.map((role) => (
-            <li class="rounded-lg border border-white/10 bg-white/4 px-3 py-1.5 backdrop-blur-sm">
-              {role}
-            </li>
-          ))
-        }
-      </ul>
-
-      <!-- Primary CTAs -->
-      <div data-hero-reveal class="mt-9 flex flex-wrap items-center gap-3.5">
-        <a
-          href="#selected-work"
-          class="group inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-r from-sky-400 via-blue-400 to-violet-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/25 transition hover:brightness-110"
+      <!-- Right Centerpiece: Creative Showreel 2026 -->
+      <div class="order-2 lg:col-span-7" data-parallax-hero>
+        <div
+          data-hero-reel
+          class="relative overflow-hidden rounded-3xl border border-token-strong bg-[#08090d] shadow-2xl"
         >
-          <span>Explore Portfolio</span>
-          <ArrowDownRight
-            className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-            aria-hidden="true"
-          />
-        </a>
+          <div class="relative aspect-video w-full overflow-hidden bg-[#08090d]">
+            <!-- Always-ready crisp poster underneath so video never flashes black -->
+            <Picture
+              base={showreelPosterBase}
+              alt="Shubham Palkar Creative Showreel 2026 poster frame"
+              priority={true}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              imgClassName="h-full w-full object-cover"
+            />
 
-        <a
-          href={withBase(profile.resumePath)}
-          download="Shubham-Palkar-Resume.pdf"
-          class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:border-sky-400/50 hover:bg-white/10"
-        >
-          <Download className="h-4 w-4 text-sky-400" aria-hidden="true" />
-          <span>Download Resume</span>
-        </a>
+            <!-- Muted inline showreel video (desktop autoplay, mobile/reduced-motion graceful fallback) -->
+            <video
+              id="hero-showreel-video"
+              src={showreelVideoSrc}
+              poster={showreelPosterWebp}
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Shubham Palkar Creative Showreel 2026"
+              class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+            >
+              <track kind="captions" label="Visual showreel (no dialogue)" />
+            </video>
 
-        <a
-          href="#video-motion"
-          class="inline-flex min-h-12 items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-5 py-3 text-sm font-semibold text-violet-200 transition hover:border-violet-400/60 hover:bg-violet-500/20"
-        >
-          <Play className="h-4 w-4 fill-current text-violet-300" aria-hidden="true" />
-          <span>Watch 2026 Showreel</span>
-        </a>
+            <!-- Subtle bottom scrim for controls readability -->
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#08090d]/90 via-[#08090d]/40 to-transparent"
+            ></div>
+
+            <!-- Showreel HUD & Play/Pause Control -->
+            <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 px-3.5 py-2.5 sm:gap-3 sm:px-5 sm:py-4">
+              <div class="flex min-w-0 items-center gap-2 text-[11px] text-[#f5f6f8] sm:text-xs">
+                <Film className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
+                <span class="truncate font-mono uppercase tracking-wider">Creative Showreel 2026</span>
+                <span class="hidden shrink-0 font-mono text-[#c6cbd2] sm:inline">· 0:31</span>
+              </div>
+
+              <div class="flex shrink-0 items-center gap-2">
+                <button
+                  id="hero-reel-toggle"
+                  type="button"
+                  aria-label="Pause showreel preview"
+                  class="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-[#08090d]/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[#f5f6f8] backdrop-blur-md transition hover:border-sky-400 cursor-pointer sm:text-[11px]"
+                >
+                  <Pause id="hero-reel-icon-pause" className="h-3 w-3 text-sky-400" aria-hidden="true" />
+                  <Play id="hero-reel-icon-play" className="hidden h-3 w-3 text-sky-400" aria-hidden="true" />
+                  <span id="hero-reel-label">Playing</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <!-- Studio Telemetry Strip -->
-      <dl
-        data-hero-reveal
-        class="mt-12 grid max-w-xl grid-cols-3 gap-4 rounded-2xl glass-panel p-4 sm:p-5"
-      >
-        <div>
-          <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Pipeline
-          </dt>
-          <dd class="mt-1 font-display text-lg font-bold text-white sm:text-xl">
-            Nuke · Maya
-          </dd>
-        </div>
-        <div>
-          <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Finishing
-          </dt>
-          <dd class="mt-1 font-display text-lg font-bold text-sky-300 sm:text-xl">
-            Silhouette FX
-          </dd>
-        </div>
-        <div>
-          <dt class="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-            Motion & 2D
-          </dt>
-          <dd class="mt-1 font-display text-lg font-bold text-violet-300 sm:text-xl">
-            AE · Premiere
-          </dd>
-        </div>
-      </dl>
     </div>
   </div>
+
+  <!-- Minimal Scroll Indicator & Positioning Strip -->
+  <div class="relative z-10 mx-auto mt-8 flex w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <a
+      href="#selected-work"
+      data-hero-scroll
+      class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] ink-secondary transition hover:ink-accent"
+    >
+      <ArrowDown className="h-3.5 w-3.5 ink-accent" aria-hidden="true" />
+      <span>Scroll to explore</span>
+    </a>
+
+    <p data-hero-scroll class="hidden text-right font-mono text-[11px] ink-muted md:block">
+      {profile.introTransitionLine}
+    </p>
+  </div>
 </section>
+
+<script>
+  const video = document.getElementById('hero-showreel-video') as HTMLVideoElement | null;
+  const toggleBtn = document.getElementById('hero-reel-toggle');
+  const label = document.getElementById('hero-reel-label');
+  const pauseIcon = document.getElementById('hero-reel-icon-pause');
+  const playIcon = document.getElementById('hero-reel-icon-play');
+
+  if (video && toggleBtn && label && pauseIcon && playIcon) {
+    const syncUi = (playing: boolean) => {
+      label.textContent = playing ? 'Playing' : 'Play Reel';
+      toggleBtn.setAttribute('aria-label', playing ? 'Pause showreel preview' : 'Play showreel preview');
+      pauseIcon.classList.toggle('hidden', !playing);
+      playIcon.classList.toggle('hidden', playing);
+    };
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+    // Graceful fallback if video fails to load
+    video.addEventListener('error', () => {
+      video.classList.add('hidden');
+      syncUi(false);
+    });
+
+    if (!reducedMotion && isDesktop && !saveData) {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => syncUi(true))
+          .catch(() => syncUi(false));
+      }
+    } else {
+      syncUi(false);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      if (video.paused) {
+        video.play().then(() => syncUi(true)).catch(() => syncUi(false));
+      } else {
+        video.pause();
+        syncUi(false);
+      }
+    });
+  }
+</script>
