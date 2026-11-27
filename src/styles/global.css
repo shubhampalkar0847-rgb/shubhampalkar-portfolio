@@ -203,6 +203,77 @@ body {
   box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.55);
 }
 
+.software-3d-card[aria-pressed="true"],
+[data-software-card][aria-pressed="true"] {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28), 0 18px 36px -18px rgba(2, 132, 199, 0.45);
+}
+
+/* Living Visual Background: restrained ambient orbs + mouse-responsive spotlight */
+.ambient-spotlight {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ambient-spotlight {
+      display: block;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 30%),
+        rgba(56, 189, 248, 0.06),
+        transparent 72%
+      );
+    }
+
+    :root[data-theme="light"] .ambient-spotlight {
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 30%),
+        rgba(2, 132, 199, 0.055),
+        transparent 72%
+      );
+    }
+  }
+}
+
+.living-orb {
+  filter: blur(72px);
+  opacity: 0.42;
+}
+
+.living-orb-a {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.22), transparent 70%);
+}
+
+.living-orb-b {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
+}
+
+:root[data-theme="light"] .living-orb {
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .living-orb-a {
+    animation: orbDrift 18s ease-in-out infinite alternate;
+  }
+  .living-orb-b {
+    animation: orbDrift 22s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@keyframes orbDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(28px, 18px, 0) scale(1.08);
+  }
+}
+
 /* Subtle architectural calibration lines */
 .cinema-grid {
   background-image:
@@ -503,13 +574,25 @@ dialog.nav-drawer::backdrop {
     }
 
     .custom-cursor-ring {
+      display: grid;
+      place-items: center;
       width: 28px;
       height: 28px;
       margin-left: -14px;
       margin-top: -14px;
       border-radius: 9999px;
       border: 1px solid var(--border-titanium);
-      transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease;
+      transition: width 0.22s ease, height 0.22s ease, margin 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, opacity 0.2s ease;
+    }
+
+    .custom-cursor-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--soft-white);
+      opacity: 0;
+      transition: opacity 0.15s ease;
     }
 
     .custom-cursor-ring.is-hovering {
@@ -518,6 +601,24 @@ dialog.nav-drawer::backdrop {
       margin-left: -22px;
       margin-top: -22px;
       border-color: var(--accent-cyan);
+    }
+
+    .custom-cursor-ring.is-card,
+    .custom-cursor-ring.is-video,
+    .custom-cursor-ring.is-drag {
+      width: 58px;
+      height: 58px;
+      margin-left: -29px;
+      margin-top: -29px;
+      border-color: var(--accent-cyan);
+      background-color: var(--bg-pill);
+      backdrop-filter: blur(8px);
+    }
+
+    .custom-cursor-ring.is-card .custom-cursor-label,
+    .custom-cursor-ring.is-video .custom-cursor-label,
+    .custom-cursor-ring.is-drag .custom-cursor-label {
+      opacity: 1;
     }
 
     .custom-cursor-dot {

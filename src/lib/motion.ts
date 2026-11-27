@@ -181,6 +181,24 @@ export function initPortfolioMotion(): () => void {
         });
       });
 
+      // Scroll-linked subtle heading depth
+      gsap.utils.toArray<HTMLElement>('.section-heading').forEach((heading) => {
+        gsap.fromTo(
+          heading,
+          { y: 10 },
+          {
+            y: -6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 92%',
+              end: 'bottom 20%',
+              scrub: 0.5,
+            },
+          },
+        );
+      });
+
       // Staggered project card choreography
       gsap.utils.toArray<HTMLElement>('[data-reveal-group]').forEach((group) => {
         const items = group.querySelectorAll<HTMLElement>('[data-reveal-item]');

@@ -71,10 +71,15 @@ const canonicalUrl = Astro.site
   <body class="bg-deep-token ink-primary selection:bg-sky-400/25">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
+    <!-- Living mouse-responsive ambient spotlight (desktop fine pointer only) -->
+    <div id="ambient-spotlight" class="ambient-spotlight" aria-hidden="true"></div>
+
     <slot />
 
-    <!-- Subtle desktop fine-pointer ring -->
-    <div id="cursor-ring" class="custom-cursor-ring" aria-hidden="true"></div>
+    <!-- Context-aware desktop fine-pointer cursor -->
+    <div id="cursor-ring" class="custom-cursor-ring" aria-hidden="true">
+      <span id="cursor-label" class="custom-cursor-label"></span>
+    </div>
     <div id="cursor-dot" class="custom-cursor-dot" aria-hidden="true"></div>
 
     <script>
@@ -87,6 +92,8 @@ const canonicalUrl = Astro.site
       if (isFinePointer && !reducedMotion) {
         const ring = document.getElementById('cursor-ring');
         const dot = document.getElementById('cursor-dot');
+        const label = document.getElementById('cursor-label');
+        const spotlight = document.getElementById('ambient-spotlight');
         if (ring && dot) {
           let mx = -100;
           let my = -100;
@@ -95,8 +102,8 @@ const canonicalUrl = Astro.site
           let rafActive = false;
 
           const tick = () => {
-            rx += (mx - rx) * 0.2;
-            ry += (my - ry) * 0.2;
+            rx += (mx - rx) * 0.22;
+            ry += (my - ry) * 0.22;
             ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
             if (Math.abs(mx - rx) > 0.2 || Math.abs(my - ry) > 0.2) {
               requestAnimationFrame(tick);
@@ -110,7 +117,13 @@ const canonicalUrl = Astro.site
             (e) => {
               mx = e.clientX;
               my = e.clientY;
+              ring.style.opacity = '1';
+              dot.style.opacity = '1';
               dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+              if (spotlight) {
+                spotlight.style.setProperty('--mx', `${mx}px`);
+                spotlight.style.setProperty('--my', `${my}px`);
+              }
               if (!rafActive) {
                 rafActive = true;
                 requestAnimationFrame(tick);
@@ -119,16 +132,40 @@ const canonicalUrl = Astro.site
             { passive: true },
           );
 
+          document.addEventListener('pointerleave', () => {
+            ring.style.opacity = '0';
+            dot.style.opacity = '0';
+          });
+
+          const clearStates = () => {
+            ring.classList.remove('is-hovering', 'is-card', 'is-video', 'is-drag');
+            if (label) label.textContent = '';
+          };
+
           document.addEventListener('pointerover', (e) => {
             const target = e.target as HTMLElement | null;
-            if (target?.closest('a, button, [role="button"], input[type="range"]')) {
+            if (!target) return;
+            clearStates();
+            const cursorEl = target.closest<HTMLElement>('[data-cursor]');
+            const mode = cursorEl?.getAttribute('data-cursor');
+            if (mode === 'drag') {
+              ring.classList.add('is-drag');
+              if (label) label.textContent = 'DRAG';
+            } else if (mode === 'video') {
+              ring.classList.add('is-video');
+              if (label) label.textContent = 'REEL';
+            } else if (mode === 'card') {
+              ring.classList.add('is-card');
+              if (label) label.textContent = 'VIEW';
+            } else if (target.closest('a, button, [role="button"], input[type="range"]')) {
               ring.classList.add('is-hovering');
             }
           });
+
           document.addEventListener('pointerout', (e) => {
-            const target = e.target as HTMLElement | null;
-            if (target?.closest('a, button, [role="button"], input[type="range"]')) {
-              ring.classList.remove('is-hovering');
+            const related = e.relatedTarget as HTMLElement | null;
+            if (!related) {
+              clearStates();
             }
           });
         }

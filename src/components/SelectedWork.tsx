@@ -86,9 +86,29 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects }) => {
             <article
               key={project.id}
               data-reveal-item
+              data-cursor={project.previewVideo ? 'video' : 'card'}
               className={`group flex flex-col ${spanClass}`}
+              style={{ perspective: '900px' }}
               onMouseEnter={() => setHoveredId(project.id)}
-              onMouseLeave={() => setHoveredId(null)}
+              onMouseMove={(e) => {
+                if (typeof window === 'undefined') return;
+                if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                const rect = e.currentTarget.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                const frame = e.currentTarget.querySelector<HTMLElement>('[data-tilt-frame]');
+                if (frame) {
+                  frame.style.transform = `rotateX(${(-ny * 5).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg)`;
+                }
+              }}
+              onMouseLeave={(e) => {
+                setHoveredId(null);
+                const frame = e.currentTarget.querySelector<HTMLElement>('[data-tilt-frame]');
+                if (frame) {
+                  frame.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                }
+              }}
             >
               <a
                 href={withBase(`/projects/${project.id}/`)}
@@ -96,7 +116,8 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects }) => {
                 aria-label={`Open full case study for ${project.title}`}
               >
                 <div
-                  className={`relative w-full overflow-hidden rounded-2xl border border-token bg-[#08090d] ${aspectClass}`}
+                  data-tilt-frame
+                  className={`relative w-full overflow-hidden rounded-2xl border border-token bg-[#08090d] transition-transform duration-300 ease-out ${aspectClass}`}
                 >
                   <PictureReact
                     base={project.thumbnail.base}

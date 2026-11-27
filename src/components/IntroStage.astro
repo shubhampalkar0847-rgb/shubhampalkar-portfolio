@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, Play } from 'lucide-react';
+import { ArrowDown, Play, X } from 'lucide-react';
 import { profile } from '../data/profile';
 import { withBase } from '../lib/paths';
 
@@ -7,6 +7,8 @@ const softwareIcons = [
   {
     name: 'Adobe Photoshop',
     short: 'Photoshop',
+    role: 'Key Art, Retouching & Campaign Design',
+    desc: 'High-impact poster compositing, brand visuals, print-ready packaging artwork, and AI-assisted retouching.',
     src: withBase('/media/software/photoshop.svg'),
     posClass: 'md:top-[14%] md:left-[5%] lg:left-[7%]',
     depth: '1.3',
@@ -16,6 +18,8 @@ const softwareIcons = [
   {
     name: 'Adobe Illustrator',
     short: 'Illustrator',
+    role: 'Vector Identity & Brand Systems',
+    desc: 'Precision vector brand marks, corporate brochure iconography, and scalable print & digital identity systems.',
     src: withBase('/media/software/illustrator.svg'),
     posClass: 'md:top-[16%] md:right-[6%] lg:right-[8%]',
     depth: '1.1',
@@ -25,6 +29,8 @@ const softwareIcons = [
   {
     name: 'Adobe After Effects',
     short: 'After Effects',
+    role: 'Motion Graphics & Title Systems',
+    desc: 'Kinetic brand typography, logo reveals, promotional motion packages, and title sequences.',
     src: withBase('/media/software/aftereffects.svg'),
     posClass: 'md:top-[44%] md:left-[2%] lg:left-[4%]',
     depth: '1.6',
@@ -34,6 +40,8 @@ const softwareIcons = [
   {
     name: 'Adobe Premiere Pro',
     short: 'Premiere Pro',
+    role: 'Narrative Editing & Commercial Reels',
+    desc: 'Rhythmic showreel cuts, brand capability films, awareness short films, and sound-synced campaign edits.',
     src: withBase('/media/software/premierepro.svg'),
     posClass: 'md:top-[45%] md:right-[2%] lg:right-[4%]',
     depth: '1.5',
@@ -43,6 +51,8 @@ const softwareIcons = [
   {
     name: 'Autodesk Maya',
     short: 'Maya',
+    role: '3D Product Visualisation & Lookdev',
+    desc: '360° packaging turntables, hard-surface sci-fi modeling, automotive clay studies, and multi-pass EXR rendering.',
     src: withBase('/media/software/maya.svg'),
     posClass: 'md:bottom-[18%] md:left-[6%] lg:left-[9%]',
     depth: '1.2',
@@ -52,6 +62,8 @@ const softwareIcons = [
   {
     name: 'Blender',
     short: 'Blender',
+    role: '3D Environments & Architectural Turntables',
+    desc: 'Procedural terrain displacement, stylized isometric architectural miniatures, and studio lighting studies.',
     src: withBase('/media/software/blender.svg'),
     posClass: 'md:bottom-[18%] md:right-[6%] lg:right-[9%]',
     depth: '1.4',
@@ -61,8 +73,10 @@ const softwareIcons = [
   {
     name: 'Foundry Nuke',
     short: 'Nuke',
+    role: 'Node-Based VFX & AOV Compositing',
+    desc: 'Green-screen keying, spill suppression, multi-pass EXR CG integration, light wrap, and atmospheric grading.',
     src: withBase('/media/software/nuke.svg'),
-    posClass: 'md:top-[8%] md:left-[30%] lg:left-[32%]',
+    posClass: 'md:top-[7%] md:left-[18%] lg:left-[20%]',
     depth: '0.9',
     floatDelay: '0.2',
     lightBg: true,
@@ -70,8 +84,10 @@ const softwareIcons = [
   {
     name: 'Silhouette',
     short: 'Silhouette',
+    role: 'Articulated Rotoscoping & Alpha QC',
+    desc: 'Sub-pixel multi-frame spline rotoscoping and clean premultiplied matte extraction for seamless plate integration.',
     src: withBase('/media/software/silhouette.svg'),
-    posClass: 'md:bottom-[10%] md:right-[27%] lg:right-[30%]',
+    posClass: 'md:bottom-[8%] md:right-[15%] lg:right-[17%]',
     depth: '1.0',
     floatDelay: '0.9',
     lightBg: true,
@@ -84,11 +100,19 @@ const softwareIcons = [
   aria-label="Personal introduction"
   class="relative flex min-h-[94dvh] sm:min-h-[100dvh] flex-col items-center justify-center overflow-hidden pt-24 pb-12"
 >
-  <!-- Cinematic Calibration Grid & Ambient Depth -->
+  <!-- Cinematic Calibration Grid & Restrained Ambient Orbs -->
   <div
     data-intro-bg
     aria-hidden="true"
     class="cinema-grid pointer-events-none absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_75%_68%_at_50%_48%,#000_25%,transparent_100%)]"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="living-orb living-orb-a pointer-events-none absolute -top-20 left-[12%] h-72 w-72 rounded-full"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="living-orb living-orb-b pointer-events-none absolute -bottom-24 right-[10%] h-80 w-80 rounded-full"
   ></div>
 
   <!-- 3D Orbital Stage -->
@@ -96,19 +120,27 @@ const softwareIcons = [
     data-intro-stage
     class="software-3d-stage relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-4 sm:px-6 lg:px-8"
   >
-    <!-- Floating 3D Creative Software Icons (Desktop Orbital) -->
+    <!-- Interactive Floating 3D Creative Software Cards (Desktop Orbital) -->
     <div
-      aria-hidden="true"
       class="pointer-events-none hidden md:block md:absolute md:inset-0"
       style="transform-style: preserve-3d;"
     >
       {
         softwareIcons.map((sw) => (
-          <div
+          <button
+            type="button"
+            data-software-card
             data-software-float
             data-depth={sw.depth}
             data-delay={sw.floatDelay}
-            class={`software-3d-card pointer-events-auto absolute ${sw.posClass} flex items-center gap-2.5 rounded-2xl glass-pill px-3.5 py-2.5 shadow-xl`}
+            data-sw-name={sw.name}
+            data-sw-role={sw.role}
+            data-sw-desc={sw.desc}
+            data-sw-src={sw.src}
+            data-sw-lightbg={sw.lightBg ? '1' : '0'}
+            aria-pressed="false"
+            aria-label={`Inspect ${sw.name} workflow`}
+            class={`software-3d-card pointer-events-auto absolute ${sw.posClass} flex items-center gap-2.5 rounded-2xl glass-pill px-3.5 py-2.5 shadow-xl transition-[border-color,box-shadow] duration-200 hover:border-sky-400/80 cursor-pointer`}
           >
             <div
               class={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${
@@ -128,7 +160,7 @@ const softwareIcons = [
             <span class="font-mono text-[11px] font-medium tracking-wide ink-primary">
               {sw.short}
             </span>
-          </div>
+          </button>
         ))
       }
     </div>
@@ -158,7 +190,7 @@ const softwareIcons = [
         data-intro-copy
         class="mx-auto max-w-xl text-sm leading-relaxed ink-secondary sm:text-base"
       >
-        {profile.supportingText}
+        {profile.supportingText} Click any creative tool to inspect my workflow.
       </p>
 
       <!-- Immediate Transition CTAs into Showreel & Portfolio -->
@@ -180,9 +212,39 @@ const softwareIcons = [
           <span>Explore Portfolio</span>
         </a>
       </div>
+
+      <!-- Interactive Software Spotlight Panel (Revealed on Software Icon Click) -->
+      <div
+        id="software-spotlight"
+        role="region"
+        aria-live="polite"
+        aria-label="Selected software workflow details"
+        class="hidden mx-auto mt-4 max-w-lg rounded-2xl titanium-panel p-4 text-left"
+      >
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div id="sw-spot-icon-wrap" class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-elevated-token p-1.5">
+              <img id="sw-spot-icon" src="" alt="" width="28" height="28" class="h-7 w-7 object-contain" />
+            </div>
+            <div>
+              <h2 id="sw-spot-name" class="font-display text-base font-bold ink-primary"></h2>
+              <p id="sw-spot-role" class="font-mono text-[11px] uppercase tracking-wider ink-accent"></p>
+            </div>
+          </div>
+          <button
+            id="sw-spot-close"
+            type="button"
+            aria-label="Close software details"
+            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-token bg-elevated-token ink-muted hover:ink-primary cursor-pointer"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+        <p id="sw-spot-desc" class="mt-2.5 text-xs leading-relaxed ink-secondary sm:text-sm"></p>
+      </div>
     </div>
 
-    <!-- Mobile Software Stack Strip (< 768px, clean non-overlapping 4x2 grid) -->
+    <!-- Mobile Software Stack Strip (< 768px, clickable 4x2 grid) -->
     <div
       data-intro-mobile-icons
       class="mt-8 grid w-full max-w-md grid-cols-4 gap-2.5 md:hidden"
@@ -190,7 +252,18 @@ const softwareIcons = [
     >
       {
         softwareIcons.map((sw) => (
-          <div class="flex flex-col items-center gap-1.5 rounded-xl glass-pill p-2.5 text-center">
+          <button
+            type="button"
+            data-software-card
+            data-sw-name={sw.name}
+            data-sw-role={sw.role}
+            data-sw-desc={sw.desc}
+            data-sw-src={sw.src}
+            data-sw-lightbg={sw.lightBg ? '1' : '0'}
+            aria-pressed="false"
+            aria-label={`Inspect ${sw.name} workflow`}
+            class="flex flex-col items-center gap-1.5 rounded-xl glass-pill p-2.5 text-center transition-[border-color] duration-200 hover:border-sky-400/80 cursor-pointer"
+          >
             <div
               class={`grid h-8 w-8 place-items-center rounded-lg ${
                 sw.lightBg ? 'bg-white/95 p-1' : ''
@@ -198,7 +271,7 @@ const softwareIcons = [
             >
               <img
                 src={sw.src}
-                alt={sw.name}
+                alt=""
                 width="28"
                 height="28"
                 loading="eager"
@@ -209,7 +282,7 @@ const softwareIcons = [
             <span class="font-mono text-[10px] leading-tight ink-secondary truncate w-full">
               {sw.short}
             </span>
-          </div>
+          </button>
         ))
       }
     </div>
@@ -227,3 +300,60 @@ const softwareIcons = [
     </a>
   </div>
 </section>
+
+<script>
+  const cards = document.querySelectorAll<HTMLButtonElement>('[data-software-card]');
+  const panel = document.getElementById('software-spotlight');
+  const closeBtn = document.getElementById('sw-spot-close');
+  const iconWrap = document.getElementById('sw-spot-icon-wrap');
+  const iconEl = document.getElementById('sw-spot-icon') as HTMLImageElement | null;
+  const nameEl = document.getElementById('sw-spot-name');
+  const roleEl = document.getElementById('sw-spot-role');
+  const descEl = document.getElementById('sw-spot-desc');
+
+  let activeName: string | null = null;
+
+  const hideSpotlight = () => {
+    activeName = null;
+    panel?.classList.add('hidden');
+    cards.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const name = card.getAttribute('data-sw-name') ?? '';
+      if (activeName === name) {
+        hideSpotlight();
+        return;
+      }
+      activeName = name;
+      const role = card.getAttribute('data-sw-role') ?? '';
+      const desc = card.getAttribute('data-sw-desc') ?? '';
+      const src = card.getAttribute('data-sw-src') ?? '';
+      const lightBg = card.getAttribute('data-sw-lightbg') === '1';
+
+      if (nameEl) nameEl.textContent = name;
+      if (roleEl) roleEl.textContent = role;
+      if (descEl) descEl.textContent = desc;
+      if (iconEl) {
+        iconEl.src = src;
+        iconEl.alt = name;
+      }
+      if (iconWrap) {
+        iconWrap.className = `grid h-10 w-10 shrink-0 place-items-center rounded-xl p-1.5 ${
+          lightBg ? 'bg-white/95' : 'bg-elevated-token'
+        }`;
+      }
+
+      cards.forEach((c) => {
+        c.setAttribute('aria-pressed', String(c.getAttribute('data-sw-name') === name));
+      });
+      panel?.classList.remove('hidden');
+    });
+  });
+
+  closeBtn?.addEventListener('click', hideSpotlight);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeName) hideSpotlight();
+  });
+</script>

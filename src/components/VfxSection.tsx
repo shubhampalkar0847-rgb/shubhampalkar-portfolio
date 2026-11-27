@@ -55,7 +55,10 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
               </div>
 
               {/* Optical Wipe Viewport */}
-              <div className="relative aspect-video w-full select-none overflow-hidden rounded-2xl bg-[#07090e]">
+              <div
+                data-cursor="drag"
+                className="relative aspect-video w-full touch-pan-y select-none overflow-hidden rounded-2xl bg-[#07090e]"
+              >
                 <PictureReact
                   base={activeCompare.beforeAfter.after.base}
                   alt={activeCompare.beforeAfter.after.alt}
@@ -79,10 +82,10 @@ export const VfxSection: React.FC<VfxSectionProps> = ({ projects }) => {
 
                 {/* High-contrast optical plate pills */}
                 <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[#090b10]/85 border border-white/15 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
-                  {activeCompare.beforeAfter.beforeLabel}
+                  BEFORE · {activeCompare.beforeAfter.beforeLabel}
                 </span>
                 <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-[#090b10]/85 border border-sky-400/50 px-3 py-1 font-mono text-[11px] font-medium text-sky-300 backdrop-blur-md">
-                  {activeCompare.beforeAfter.afterLabel}
+                  AFTER · {activeCompare.beforeAfter.afterLabel}
                 </span>
 
                 {/* Vertical Wipe Handle */}

@@ -17,7 +17,13 @@ export const ThreeDGallery: React.FC<ThreeDGalleryProps> = ({ projects }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [preset, setPreset] = useState<PresetKind>('isometric');
   const [wireframe, setWireframe] = useState(false);
+  const [zoomDist, setZoomDist] = useState(5.2);
+  const zoomRef = useRef(5.2);
   const [activeModalProject, setActiveModalProject] = useState<PortfolioProject | null>(null);
+
+  useEffect(() => {
+    zoomRef.current = zoomDist;
+  }, [zoomDist]);
 
   useEffect(() => {
     return bindDialogDismiss(dialogRef.current, () => setActiveModalProject(null));
@@ -147,24 +153,31 @@ export const ThreeDGallery: React.FC<ThreeDGalleryProps> = ({ projects }) => {
 
     let isDragging = false;
     let prevX = 0;
+    let prevY = 0;
     let rotY = 0.5;
+    let rotX = 0.08;
     let isVisible = true;
     let rafId = 0;
 
     const renderOnce = () => {
       if (!renderer) return;
+      camera.position.z = zoomRef.current;
       group.rotation.y = rotY;
+      group.rotation.x = rotX;
       renderer.render(scene, camera);
     };
 
     const onDown = (e: PointerEvent) => {
       isDragging = true;
       prevX = e.clientX;
+      prevY = e.clientY;
     };
     const onMove = (e: PointerEvent) => {
       if (!isDragging) return;
       rotY += (e.clientX - prevX) * 0.012;
+      rotX = Math.max(-0.55, Math.min(0.65, rotX + (e.clientY - prevY) * 0.008));
       prevX = e.clientX;
+      prevY = e.clientY;
       if (reducedMotion) renderOnce();
     };
     const onUp = () => {
@@ -232,11 +245,40 @@ export const ThreeDGallery: React.FC<ThreeDGalleryProps> = ({ projects }) => {
     <div className="space-y-8">
       {/* Interactive 3D Viewport Bar */}
       <div className="grid grid-cols-1 gap-6 overflow-hidden rounded-3xl editorial-surface p-4 sm:p-6 lg:grid-cols-12">
-        <div className="relative h-72 overflow-hidden rounded-2xl border border-token bg-[#090b10] sm:h-88 lg:col-span-7">
+        <div
+          data-cursor="drag"
+          className="relative h-72 overflow-hidden rounded-2xl border border-token bg-[#090b10] sm:h-88 lg:col-span-7"
+        >
           <div ref={canvasHostRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
           <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2 rounded-full bg-[#090b10]/80 border border-white/15 px-3 py-1 font-mono text-[11px] text-sky-300 backdrop-blur-md">
             <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Drag to Orbit 3D Study</span>
+          </div>
+          <div className="absolute right-3 bottom-3 flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setZoomDist((z) => Math.max(3.4, Number((z - 0.6).toFixed(1))))}
+              aria-label="Zoom in 3D study"
+              className="grid h-8 w-8 place-items-center rounded-lg border border-white/15 bg-[#090b10]/85 font-mono text-sm text-white backdrop-blur-md transition hover:border-sky-400 cursor-pointer"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoomDist((z) => Math.min(7.2, Number((z + 0.6).toFixed(1))))}
+              aria-label="Zoom out 3D study"
+              className="grid h-8 w-8 place-items-center rounded-lg border border-white/15 bg-[#090b10]/85 font-mono text-sm text-white backdrop-blur-md transition hover:border-sky-400 cursor-pointer"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoomDist(5.2)}
+              aria-label="Reset 3D zoom"
+              className="rounded-lg border border-white/15 bg-[#090b10]/85 px-2.5 h-8 font-mono text-[10px] uppercase tracking-wider text-sky-300 backdrop-blur-md transition hover:border-sky-400 cursor-pointer"
+            >
+              Reset
+            </button>
           </div>
         </div>
 
