@@ -192,6 +192,17 @@ body {
   border: 1px solid var(--border-titanium);
 }
 
+/* 3D Software Orbital Stage */
+.software-3d-stage {
+  perspective: 1100px;
+}
+
+.software-3d-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.55);
+}
+
 /* Subtle architectural calibration lines */
 .cinema-grid {
   background-image:

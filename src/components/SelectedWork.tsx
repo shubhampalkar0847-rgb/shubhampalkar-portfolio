@@ -21,15 +21,14 @@ const FEATURED_PRIORITY: Record<string, number> = {
   'mayhcoo-bottle-turntable': 1,
   'admall-web-platform': 2,
   'admall-brand-brochure-system': 3,
-  'design-solutions-identity': 4,
-  'design-solutions-rakhi-film': 5,
-  'nivara-portal-ui': 6,
-  'equitybiz-web-platform': 7,
-  'nuke-warzone-composite': 8,
-  'silhouette-roto-pipeline': 9,
-  'showreel-2026': 10,
-  'isometric-house-3d': 11,
-  'admall-brand-film-motion': 12,
+  'design-solutions-rakhi-film': 4,
+  'nivara-portal-ui': 5,
+  'equitybiz-web-platform': 6,
+  'nuke-warzone-composite': 7,
+  'silhouette-roto-pipeline': 8,
+  'showreel-2026': 9,
+  'isometric-house-3d': 10,
+  'admall-brand-film-motion': 11,
 };
 
 export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects }) => {

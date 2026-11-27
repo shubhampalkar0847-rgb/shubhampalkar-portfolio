@@ -53,7 +53,6 @@ export const profile: ProfileData = {
         'Print-ready packaging labels, layout proofs & promotional collateral',
       ],
       linkedProjectIds: [
-        'design-solutions-identity',
         'design-solutions-rakhi-film',
         'mayhcoo-bottle-turntable',
       ],
@@ -132,8 +131,8 @@ export const profile: ProfileData = {
     },
     {
       label: 'Instagram',
-      href: 'https://www.instagram.com/shubhampalkar/',
-      handle: '@shubhampalkar',
+      href: 'https://www.instagram.com/_shubhampalkar_/?hl=en',
+      handle: '@_shubhampalkar_',
       platform: 'instagram',
       configured: true,
     },

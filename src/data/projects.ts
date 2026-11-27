@@ -493,65 +493,6 @@ export const projects: PortfolioProject[] = [
       'Custom vector icons and multi-page corporate brochure architecture',
     ],
   },
-  {
-    id: 'zehrila-hrida-key-art',
-    title: 'Zehrila Dhuaan & Hrida Key Art',
-    subtitle: 'Film Poster Key Art & Pageant Event Storyboard',
-    category: 'graphic',
-    categoryLabel: 'Graphic Design',
-    year: '2026',
-    role: 'Key Art & Poster Designer',
-    client: 'Film & Event Productions',
-    featured: false,
-    thumbnail: {
-      base: '/media/graphic/zehrila-dhuaan-poster',
-      alt: 'Zehrila Dhuaan smoking awareness film poster',
-    },
-    gallery: [
-      { base: '/media/graphic/zehrila-dhuaan-poster', alt: 'Zehrila Dhuaan official theatrical poster', caption: 'Zehrila Dhuaan — Awareness Film Key Art' },
-      { base: '/media/graphic/hrida-showcase', alt: 'Hrida Miss and Mrs Thane 2026 9-panel showcase', caption: 'Hrida Miss & Mrs Thane 2026 — Event Showcase' },
-    ],
-    description:
-      'Composite poster key art for the Zehrila Dhuaan anti-smoking short film alongside the nine-panel visual storyboard for Hrida Miss & Mrs Thane 2026.',
-    credits: ['Key Art & Photo Compositing: Shubham Palkar'],
-    software: ['Photoshop', 'Illustrator'],
-    highlights: [
-      'Multi-plate photographic smoke and anatomical compositing for theatrical key art',
-    ],
-  },
-  {
-    id: 'design-solutions-identity',
-    title: 'Design Solutions — Brand Identity & Print',
-    subtitle: 'Official Brand Wordmark, Pencil-V Emblem & Festive Card System',
-    category: 'graphic',
-    categoryLabel: 'Graphic Design',
-    year: '2023–2025',
-    role: 'Creative Designer / Multimedia Designer',
-    client: 'Design Solution, Design and Print',
-    experiencePeriod: 'design-solution',
-    featured: true,
-    featuredSpan: 'standard',
-    thumbnail: {
-      base: '/media/graphic/design-solutions-logo',
-      alt: 'Official Design Solution Design & Print brand logo featuring the curved yellow studio pencil V-emblem',
-    },
-    gallery: [
-      { base: '/media/graphic/design-solutions-logo', alt: 'Design Solution official horizontal wordmark logo', caption: 'Official Wordmark — Design Solution Design & Print' },
-      { base: '/media/graphic/design-solutions-mark', alt: 'Design Solutions 3D glossy yellow pencil-V emblem', caption: '3D Pencil-V Studio Emblem' },
-      { base: '/media/graphic/design-solutions-card', alt: 'Design Solution textured craft paper Raksha Bandhan title card', caption: 'Paper-Craft Brand Card' },
-      { base: '/media/graphic/design-solutions-rakhi', alt: 'Design Solutions Happy Raksha Bandhan closing artwork', caption: 'Raksha Bandhan Campaign End Frame' },
-    ],
-    brief:
-      'Build cohesive studio brand visuals and print/festive communication assets reflecting Design Solution’s hands-on design and print heritage.',
-    description:
-      'Selected identity and promotional artwork created during 2023–2025 at Design Solution, Design and Print—combining the signature pencil-V emblem, textured print-paper aesthetics, and festive social/video identity frames.',
-    credits: ['Creative & Graphic Production: Shubham Palkar', 'Company: Design Solution, Design and Print'],
-    software: ['Adobe Photoshop', 'Adobe Illustrator'],
-    highlights: [
-      'Preserved authentic studio pencil-V mark and burgundy-amber palette across digital and print surfaces',
-      'Integrated seamlessly into festive campaign motion reels and client greetings',
-    ],
-  },
 
   // ==========================================================
   // 3D & DIGITAL ART (5 Projects — Featuring Mayhcoo Bottle Turntable)
@@ -699,10 +640,6 @@ export const projects: PortfolioProject[] = [
       base: '/media/3d/landing-pad-lz1',
       alt: 'Top-down weathered sci-fi landing pad LZ-1 steel deck with hazard stripes and thruster scorch marks',
     },
-    gallery: [
-      { base: '/media/3d/landing-pad-lz1', alt: 'LZ-1 sci-fi landing pad deck texture', caption: 'LZ-1 Landing Deck Surface' },
-      { base: '/media/vfx/spaceship-aov-beauty', alt: 'Spacecraft 04 Maya beauty render', caption: 'Spacecraft 04 — Beauty Pass' },
-    ],
     description:
       'Hard-surface sci-fi production study pairing the custom `spacecraft01.mb` Maya dropship asset with a weathered LZ-1 orbital docking deck complete with fuel ports, warning stencils, and thruster grime.',
     credits: ['Hard-Surface Modeling & Surfacing: Shubham Palkar'],

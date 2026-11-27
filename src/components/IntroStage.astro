@@ -1,0 +1,229 @@
+---
+import { ArrowDown, Play } from 'lucide-react';
+import { profile } from '../data/profile';
+import { withBase } from '../lib/paths';
+
+const softwareIcons = [
+  {
+    name: 'Adobe Photoshop',
+    short: 'Photoshop',
+    src: withBase('/media/software/photoshop.svg'),
+    posClass: 'md:top-[14%] md:left-[5%] lg:left-[7%]',
+    depth: '1.3',
+    floatDelay: '0',
+    lightBg: false,
+  },
+  {
+    name: 'Adobe Illustrator',
+    short: 'Illustrator',
+    src: withBase('/media/software/illustrator.svg'),
+    posClass: 'md:top-[16%] md:right-[6%] lg:right-[8%]',
+    depth: '1.1',
+    floatDelay: '0.4',
+    lightBg: false,
+  },
+  {
+    name: 'Adobe After Effects',
+    short: 'After Effects',
+    src: withBase('/media/software/aftereffects.svg'),
+    posClass: 'md:top-[44%] md:left-[2%] lg:left-[4%]',
+    depth: '1.6',
+    floatDelay: '0.8',
+    lightBg: false,
+  },
+  {
+    name: 'Adobe Premiere Pro',
+    short: 'Premiere Pro',
+    src: withBase('/media/software/premierepro.svg'),
+    posClass: 'md:top-[45%] md:right-[2%] lg:right-[4%]',
+    depth: '1.5',
+    floatDelay: '1.1',
+    lightBg: false,
+  },
+  {
+    name: 'Autodesk Maya',
+    short: 'Maya',
+    src: withBase('/media/software/maya.svg'),
+    posClass: 'md:bottom-[18%] md:left-[6%] lg:left-[9%]',
+    depth: '1.2',
+    floatDelay: '0.6',
+    lightBg: false,
+  },
+  {
+    name: 'Blender',
+    short: 'Blender',
+    src: withBase('/media/software/blender.svg'),
+    posClass: 'md:bottom-[18%] md:right-[6%] lg:right-[9%]',
+    depth: '1.4',
+    floatDelay: '1.3',
+    lightBg: false,
+  },
+  {
+    name: 'Foundry Nuke',
+    short: 'Nuke',
+    src: withBase('/media/software/nuke.svg'),
+    posClass: 'md:top-[8%] md:left-[30%] lg:left-[32%]',
+    depth: '0.9',
+    floatDelay: '0.2',
+    lightBg: true,
+  },
+  {
+    name: 'Silhouette',
+    short: 'Silhouette',
+    src: withBase('/media/software/silhouette.svg'),
+    posClass: 'md:bottom-[10%] md:right-[27%] lg:right-[30%]',
+    depth: '1.0',
+    floatDelay: '0.9',
+    lightBg: true,
+  },
+];
+---
+
+<section
+  id="intro"
+  aria-label="Personal introduction"
+  class="relative flex min-h-[94dvh] sm:min-h-[100dvh] flex-col items-center justify-center overflow-hidden pt-24 pb-12"
+>
+  <!-- Cinematic Calibration Grid & Ambient Depth -->
+  <div
+    data-intro-bg
+    aria-hidden="true"
+    class="cinema-grid pointer-events-none absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_75%_68%_at_50%_48%,#000_25%,transparent_100%)]"
+  ></div>
+
+  <!-- 3D Orbital Stage -->
+  <div
+    data-intro-stage
+    class="software-3d-stage relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-4 sm:px-6 lg:px-8"
+  >
+    <!-- Floating 3D Creative Software Icons (Desktop Orbital) -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none hidden md:block md:absolute md:inset-0"
+      style="transform-style: preserve-3d;"
+    >
+      {
+        softwareIcons.map((sw) => (
+          <div
+            data-software-float
+            data-depth={sw.depth}
+            data-delay={sw.floatDelay}
+            class={`software-3d-card pointer-events-auto absolute ${sw.posClass} flex items-center gap-2.5 rounded-2xl glass-pill px-3.5 py-2.5 shadow-xl`}
+          >
+            <div
+              class={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${
+                sw.lightBg ? 'bg-white/95 p-1.5' : 'bg-transparent'
+              }`}
+            >
+              <img
+                src={sw.src}
+                alt=""
+                width="32"
+                height="32"
+                loading="eager"
+                decoding="async"
+                class="h-7 w-7 object-contain"
+              />
+            </div>
+            <span class="font-mono text-[11px] font-medium tracking-wide ink-primary">
+              {sw.short}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Centerpiece Identity & Narrative -->
+    <div class="relative z-20 mx-auto max-w-3xl text-center space-y-5">
+      <div
+        data-intro-role
+        class="inline-flex max-w-full items-center gap-2.5 rounded-full glass-pill px-4 py-1.5 text-[11px] font-medium sm:text-xs"
+      >
+        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" aria-hidden="true"></span>
+        <span class="font-mono uppercase tracking-[0.14em] ink-secondary">
+          Visual Designer · Video Editor · VFX Artist
+        </span>
+      </div>
+
+      <div class="overflow-hidden">
+        <h1
+          data-intro-title
+          class="font-display text-5xl font-extrabold tracking-tight text-titanium sm:text-7xl lg:text-[5.5rem] lg:leading-[0.94]"
+        >
+          SHUBHAM <span class="text-titanium-accent">PALKAR</span>
+        </h1>
+      </div>
+
+      <p
+        data-intro-copy
+        class="mx-auto max-w-xl text-sm leading-relaxed ink-secondary sm:text-base"
+      >
+        {profile.supportingText}
+      </p>
+
+      <!-- Immediate Transition CTAs into Showreel & Portfolio -->
+      <div data-intro-actions class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a
+          href="#hero"
+          data-magnetic
+          class="btn-titanium-primary group inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-2.5 text-sm"
+        >
+          <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+          <span>Watch Showreel</span>
+        </a>
+
+        <a
+          href="#selected-work"
+          data-magnetic
+          class="btn-titanium-secondary inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm"
+        >
+          <span>Explore Portfolio</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Software Stack Strip (< 768px, clean non-overlapping 4x2 grid) -->
+    <div
+      data-intro-mobile-icons
+      class="mt-8 grid w-full max-w-md grid-cols-4 gap-2.5 md:hidden"
+      aria-label="Creative software stack"
+    >
+      {
+        softwareIcons.map((sw) => (
+          <div class="flex flex-col items-center gap-1.5 rounded-xl glass-pill p-2.5 text-center">
+            <div
+              class={`grid h-8 w-8 place-items-center rounded-lg ${
+                sw.lightBg ? 'bg-white/95 p-1' : ''
+              }`}
+            >
+              <img
+                src={sw.src}
+                alt={sw.name}
+                width="28"
+                height="28"
+                loading="eager"
+                decoding="async"
+                class="h-6 w-6 object-contain"
+              />
+            </div>
+            <span class="font-mono text-[10px] leading-tight ink-secondary truncate w-full">
+              {sw.short}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Smooth Transition Cue into Showreel Hero -->
+  <div class="relative z-10 mt-6 flex justify-center">
+    <a
+      href="#hero"
+      data-intro-scroll
+      class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] ink-secondary transition-colors hover:ink-accent"
+    >
+      <ArrowDown className="h-3.5 w-3.5 ink-accent" aria-hidden="true" />
+      <span>Enter Showreel</span>
+    </a>
+  </div>
+</section>
