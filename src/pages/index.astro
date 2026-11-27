@@ -1,16 +1,119 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { SelectedWork } from '../components/SelectedWork';
+import { GraphicGallery } from '../components/GraphicGallery';
+import { VideoMotionSection } from '../components/VideoMotionSection';
+import { VfxSection } from '../components/VfxSection';
+import { ThreeDGallery } from '../components/ThreeDGallery';
+import { WebUiSection } from '../components/WebUiSection';
+import {
+  projects,
+  graphicProjects,
+  videoProjects,
+  vfxProjects,
+  threeDProjects,
+  webProjects,
+} from '../data/projects';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <Navbar />
+
+  <main id="main-content" tabindex="-1">
+    <!-- 1. HERO -->
+    <Hero />
+
+    <!-- 2. SELECTED WORK -->
+    <section id="selected-work" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <SectionHeader
+        index="01"
+        eyebrow="Selected Work"
+        title="Curated Productions & Case Studies"
+        description="Filter across VFX compositing, motion direction, graphic campaigns, 3D lookdev, and UI systems. Click any card for full breakdowns."
+      />
+      <SelectedWork client:idle projects={projects} />
+    </section>
+
+    <!-- 3. GRAPHIC DESIGN -->
+    <section id="graphic-design" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <SectionHeader
+        index="02"
+        eyebrow="Graphic Design"
+        title="Campaign Key Art & Brand Systems"
+        description="Masonry showcase of print collateral, festive product carousels, theatrical key art, and corporate visual identities."
+      />
+      <GraphicGallery client:visible projects={graphicProjects} />
+    </section>
+
+    <!-- 4. VIDEO & MOTION -->
+    <section id="video-motion" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <SectionHeader
+        index="03"
+        eyebrow="Video & Motion"
+        title="Showreels, Films & Motion Ads"
+        description="Narrative short-film editing, commercial spots, and kinetic event packages cut in Premiere Pro and After Effects."
+      />
+      <VideoMotionSection client:visible projects={videoProjects} />
+    </section>
+
+    <!-- 5. VFX & COMPOSITING -->
+    <section id="vfx-compositing" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <SectionHeader
+        index="04"
+        eyebrow="VFX & Compositing"
+        title="Nuke & Silhouette FX Breakdowns"
+        description="Interactive before/after wipes comparing raw plates and diffuse passes against keyed, graded, and roto-isolated finals."
+      />
+      <VfxSection client:visible projects={vfxProjects} />
+    </section>
+
+    <!-- 6. 3D & DIGITAL ART -->
+    <section id="three-d-art" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <SectionHeader
+        index="05"
+        eyebrow="3D & Digital Art"
+        title="Modeling, Lookdev & Environments"
+        description="Real-time WebGL topology inspection paired with Maya and Blender architectural, vehicular, and sci-fi renders."
+      />
+      <ThreeDGallery client:visible projects={threeDProjects} />
+    </section>
+
+    <!-- 7. WEB & UI -->
+    <section id="web-ui" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <SectionHeader
+        index="06"
+        eyebrow="Web & UI"
+        title="Digital Product & Portal Interfaces"
+        description="Desktop and mobile interface previews combining editorial clarity with operational CRM dashboards."
+      />
+      <WebUiSection client:visible projects={webProjects} />
+    </section>
+
+    <!-- 8. ABOUT -->
+    <section id="about" class="section-defer mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <SectionHeader
+        index="07"
+        eyebrow="About"
+        title="Craft, Pipeline & Experience"
+        description="Background, production experience, software mastery, and creative capabilities across post-production and design."
+      />
+      <AboutSection />
+    </section>
+
+    <!-- 9. CONTACT -->
+    <section id="contact" class="section-defer mx-auto max-w-7xl px-4 pt-16 pb-20 sm:px-6 lg:px-8">
+      <SectionHeader
+        index="08"
+        eyebrow="Contact"
+        title="Start a Conversation"
+        description="Available for full-time studio positions, production houses, and select creative commissions."
+      />
+      <ContactSection />
+    </section>
+  </main>
+</BaseLayout>

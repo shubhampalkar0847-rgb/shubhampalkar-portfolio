@@ -1,0 +1,40 @@
+---
+import { withBase, getMediaDimensions } from '../lib/paths';
+
+interface Props {
+  base: string;
+  alt: string;
+  class?: string;
+  imgClass?: string;
+  priority?: boolean;
+  sizes?: string;
+}
+
+const {
+  base,
+  alt,
+  class: className = '',
+  imgClass = '',
+  priority = false,
+  sizes = '(max-width: 768px) 100vw, 50vw',
+} = Astro.props;
+
+const { width, height } = getMediaDimensions(base);
+const avifSrc = withBase(`${base}.avif`);
+const webpSrc = withBase(`${base}.webp`);
+---
+
+<picture class={className}>
+  <source type="image/avif" srcset={avifSrc} sizes={sizes} />
+  <source type="image/webp" srcset={webpSrc} sizes={sizes} />
+  <img
+    src={webpSrc}
+    alt={alt}
+    width={width}
+    height={height}
+    class={imgClass}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={priority ? 'high' : undefined}
+  />
+</picture>

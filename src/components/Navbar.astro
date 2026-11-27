@@ -1,0 +1,222 @@
+---
+import { Menu, X, Download, ArrowUpRight } from 'lucide-react';
+import { profile } from '../data/profile';
+import { withBase } from '../lib/paths';
+
+const navLinks = [
+  { label: 'Work', href: '#selected-work' },
+  { label: 'Graphic', href: '#graphic-design' },
+  { label: 'Video', href: '#video-motion' },
+  { label: 'VFX', href: '#vfx-compositing' },
+  { label: '3D Art', href: '#three-d-art' },
+  { label: 'Web UI', href: '#web-ui' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl glass-panel px-4 py-2.5 sm:px-5">
+    <a
+      href="#hero"
+      class="group flex items-center gap-2.5 text-sm font-semibold tracking-wide text-white"
+    >
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-sky-400 to-violet-500 font-display text-xs font-extrabold text-slate-950 shadow-lg shadow-sky-500/20">
+        SP
+      </span>
+      <span class="font-display text-sm tracking-tight sm:text-base">
+        Shubham <span class="text-sky-400">Palkar</span>
+      </span>
+    </a>
+
+    <!-- Primary navigation landmark -->
+    <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+      <ul class="flex items-center gap-0.5 text-xs font-medium text-slate-300">
+        {
+          navLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-nav-link={item.href}
+                class="rounded-full px-3 py-1.5 transition-colors hover:bg-white/8 hover:text-white aria-[current=location]:bg-sky-400/15 aria-[current=location]:text-sky-300"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={withBase(profile.resumePath)}
+        download="Shubham-Palkar-Resume.pdf"
+        class="hidden items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 text-xs font-semibold text-sky-200 transition hover:border-sky-400/60 hover:bg-sky-400/20 sm:inline-flex"
+      >
+        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Resume</span>
+      </a>
+
+      <button
+        id="drawer-open"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-medium text-slate-200 transition hover:bg-white/10 lg:hidden"
+      >
+        <Menu className="h-5 w-5" aria-hidden="true" />
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer (native <dialog> + scroll-snap swipe surface) -->
+<dialog id="mobile-nav-drawer" class="nav-drawer" aria-label="Mobile navigation">
+  <div class="nav-drawer-scroller">
+    <nav class="nav-drawer-sheet p-6" aria-label="Mobile">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <span class="font-display text-base font-bold text-white">
+          Shubham <span class="text-sky-400">Palkar</span>
+        </span>
+        <button
+          id="drawer-close"
+          type="button"
+          autofocus
+          aria-label="Close navigation menu"
+          class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10"
+        >
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
+
+      <ul class="my-6 flex flex-col gap-1.5">
+        {
+          navLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-drawer-link
+                class="flex items-center justify-between rounded-xl px-3.5 py-3 text-base font-medium text-slate-200 transition hover:bg-white/8 hover:text-white"
+              >
+                <span>{item.label}</span>
+                <ArrowUpRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="border-t border-white/10 pt-4">
+        <a
+          href={withBase(profile.resumePath)}
+          download="Shubham-Palkar-Resume.pdf"
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-violet-500 px-4 py-3 text-sm font-bold text-slate-950"
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          <span>Download Resume (PDF)</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</dialog>
+
+<script>
+  const drawer = document.getElementById('mobile-nav-drawer') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('drawer-open');
+  const closeBtn = document.getElementById('drawer-close');
+  const scroller = drawer?.querySelector('.nav-drawer-scroller') as HTMLElement | null;
+  const sheet = drawer?.querySelector('.nav-drawer-sheet') as HTMLElement | null;
+
+  if (drawer && openBtn && closeBtn && scroller && sheet) {
+    const openDrawer = async () => {
+      drawer.showModal();
+      if (!CSS.supports('scroll-initial-target', 'nearest')) {
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      }
+      scroller.scrollTo({ left: 0, behavior: 'auto' });
+    };
+
+    const closeDrawer = () => {
+      scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+    };
+
+    if (!CSS.supports('animation-timeline: scroll()')) {
+      scroller.addEventListener(
+        'scroll',
+        () => {
+          const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / (sheet.offsetWidth || 1)));
+          drawer.style.setProperty('--drawer-backdrop', String(ratio));
+        },
+        { passive: true }
+      );
+    }
+
+    const visibleThreshold = 1 / Math.max(window.innerWidth, 320);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.at(-1);
+        if (!entry) return;
+        if (entry.intersectionRatio < visibleThreshold && drawer.open) {
+          drawer.close();
+          openBtn.setAttribute('aria-expanded', 'false');
+        } else if (entry.intersectionRatio === 1) {
+          openBtn.setAttribute('aria-expanded', 'true');
+        }
+      },
+      { root: drawer, threshold: [visibleThreshold, 1] }
+    );
+    observer.observe(sheet);
+
+    openBtn.addEventListener('click', () => {
+      void openDrawer();
+    });
+    closeBtn.addEventListener('click', closeDrawer);
+
+    drawer.addEventListener('click', (event) => {
+      if (!sheet.contains(event.target as Node)) {
+        closeDrawer();
+      }
+    });
+
+    drawer.addEventListener('cancel', (event) => {
+      if (event.cancelable) {
+        event.preventDefault();
+        closeDrawer();
+      }
+    });
+
+    drawer.querySelectorAll('[data-drawer-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        closeDrawer();
+      });
+    });
+  }
+
+  // Lightweight scrollspy for current section indicator
+  const sections = document.querySelectorAll<HTMLElement>('main section[id]');
+  const navItems = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+  if (sections.length && navItems.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navItems.forEach((a) => {
+              if (a.getAttribute('data-nav-link') === id) {
+                a.setAttribute('aria-current', 'location');
+              } else {
+                a.removeAttribute('aria-current');
+              }
+            });
+          }
+        }
+      },
+      { rootMargin: '-38% 0px -52% 0px' }
+    );
+    sections.forEach((sec) => spy.observe(sec));
+  }
+</script>

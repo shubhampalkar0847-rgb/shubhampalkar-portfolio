@@ -1,0 +1,142 @@
+---
+import '../styles/global.css';
+import { withBase } from '../lib/paths';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} — ${profile.tagline}`,
+  description = 'Portfolio of Shubham Palkar — Visual Designer, Video Editor, Motion Graphics Artist & VFX Compositor specializing in Foundry Nuke, Silhouette FX, Premiere Pro, After Effects, Maya & Blender.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07080d" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} />
+
+    <!-- Preconnect font origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-void text-slate-100 selection:bg-sky-400/30 selection:text-white">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <slot />
+
+    <!-- Desktop custom cursor (hidden on coarse/touch & reduced motion via CSS) -->
+    <div id="cursor-ring" class="custom-cursor-ring" aria-hidden="true"></div>
+    <div id="cursor-dot" class="custom-cursor-dot" aria-hidden="true"></div>
+
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // Staggered hero entrance (never leaves content stuck at opacity:0 if JS fails because initial classes don't hide)
+        gsap.from('[data-hero-reveal]', {
+          y: 26,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+
+        // Subtle parallax on hero background glow
+        gsap.to('[data-parallax-hero]', {
+          yPercent: 16,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+
+        // Section reveals
+        gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+          gsap.from(el, {
+            y: 28,
+            opacity: 0,
+            duration: 0.72,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true,
+            },
+          });
+        });
+      });
+
+      // Desktop custom cursor
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isFinePointer && !reducedMotion) {
+        const ring = document.getElementById('cursor-ring');
+        const dot = document.getElementById('cursor-dot');
+        if (ring && dot) {
+          let mx = -100;
+          let my = -100;
+          let rx = -100;
+          let ry = -100;
+
+          window.addEventListener(
+            'pointermove',
+            (e) => {
+              mx = e.clientX;
+              my = e.clientY;
+              dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+            },
+            { passive: true }
+          );
+
+          const tick = () => {
+            rx += (mx - rx) * 0.18;
+            ry += (my - ry) * 0.18;
+            ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+
+          document.addEventListener('pointerover', (e) => {
+            const target = e.target as HTMLElement | null;
+            if (target?.closest('a, button, [role="button"], input[type="range"]')) {
+              ring.classList.add('is-hovering');
+            }
+          });
+          document.addEventListener('pointerout', (e) => {
+            const target = e.target as HTMLElement | null;
+            if (target?.closest('a, button, [role="button"], input[type="range"]')) {
+              ring.classList.remove('is-hovering');
+            }
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
